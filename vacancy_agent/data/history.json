@@ -923,5 +923,267 @@
                 "new": "Разработка клиентских и внутренних интерфейсов на React для сервисов Т-Банка."
             }
         }
+    },
+    {
+        "vacancy_id": "4be9a754-fe45-5402-bb2d-7c81c00ee0d8",
+        "changed_at": "2026-12-03T17:37:18.382081+00:00",
+        "changes": {
+            "experience": {
+                "old": "более 6 лет (от 8 лет)",
+                "new": "более 6 лет (коммерческий опыт от 8 лет)"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "Feature-Sliced Design",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS",
+                    "Vitest",
+                    "Testing Library"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes"
+                ],
+                "new": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes",
+                    "Claude Code",
+                    "Cursor"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие frontend iGaming-продуктов на React/TypeScript с архитектурой FSD и оптимизацией производительности.",
+                "new": "Разработка и развитие frontend-функционала iGaming-продуктов на React и TypeScript с упором на архитектуру и производительность."
+            }
+        }
+    },
+    {
+        "vacancy_id": "43aeebfc-1cc7-5e28-9bcb-45eebd7afcd4",
+        "changed_at": "2026-12-03T17:37:18.385260+00:00",
+        "changes": {
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "Redux Toolkit",
+                    "RTK Query",
+                    "Webpack",
+                    "module federation"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "Redux Toolkit",
+                    "RTK Query",
+                    "Webpack",
+                    "webpack-module-federation"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "UI-библиотеки",
+                    "генеративные AI-модели",
+                    "адаптивные интерфейсы"
+                ],
+                "new": [
+                    "библиотеки UI-компонентов",
+                    "генеративные AI-модели",
+                    "адаптивные интерфейсы",
+                    "оптимизация производительности"
+                ]
+            },
+            "description": {
+                "old": "Разработка интерфейсов рабочего места руководителя на React и TypeScript с микрофронтендной архитектурой.",
+                "new": "Разработка интерфейсов рабочего места руководителя на React + TypeScript с микрофронтендной архитектурой."
+            }
+        }
+    },
+    {
+        "vacancy_id": "a2a6ed0e-c10e-509c-9897-d0e0f5fc65a2",
+        "changed_at": "2026-12-03T17:37:18.387890+00:00",
+        "changes": {
+            "employment_type": {
+                "old": "полная занятость",
+                "new": "Полная занятость"
+            },
+            "work_format": {
+                "old": "на месте работодателя, удалённо или гибрид",
+                "new": "офис / удалённо / гибрид"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript",
+                    "REST API",
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "Vite",
+                    "Webpack",
+                    "Git",
+                    "Jest",
+                    "Vitest",
+                    "React Testing Library",
+                    "Playwright",
+                    "Cypress",
+                    "Figma",
+                    "Docker"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript",
+                    "React Router",
+                    "REST API",
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "Vite",
+                    "Webpack",
+                    "Git",
+                    "Jest",
+                    "Vitest",
+                    "React Testing Library",
+                    "Playwright",
+                    "Cypress",
+                    "Figma",
+                    "Docker"
+                ]
+            }
+        }
+    },
+    {
+        "vacancy_id": "e2cea999-3e93-5283-91b0-99d852f1dae0",
+        "changed_at": "2026-12-03T17:37:18.390098+00:00",
+        "changes": {
+            "location": {
+                "old": "Россия (удалённо/гибрид Москва)",
+                "new": "Москва (удалённо/гибрид)"
+            },
+            "experience": {
+                "old": "senior",
+                "new": "Senior"
+            },
+            "employment_type": {
+                "old": "fulltime",
+                "new": "Полная занятость"
+            },
+            "work_format": {
+                "old": "remote (только Россия)/hybrid",
+                "new": "удалённо / гибрид"
+            },
+            "required_skills": {
+                "old": [
+                    "TypeScript",
+                    "React",
+                    "Angular",
+                    "Redux/Zustand",
+                    "RxJS/NgRx",
+                    "Jest/Vitest",
+                    "Testing Library",
+                    "Playwright/Cypress"
+                ],
+                "new": [
+                    "TypeScript",
+                    "React",
+                    "Angular",
+                    "Redux",
+                    "Zustand",
+                    "RxJS",
+                    "NgRx",
+                    "Jest",
+                    "Vitest",
+                    "Testing Library",
+                    "Playwright",
+                    "Cypress",
+                    "LLM API"
+                ]
+            },
+            "description": {
+                "old": "Разработка клиентской части высоконагруженных финтех-сервисов на React и Angular.",
+                "new": "Разработка клиентской части высоконагруженных финтех-сервисов на React и Angular с интеграцией ИИ-ассистентов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "ff886df4-893f-5db7-b87e-0d6bf640e2f0",
+        "changed_at": "2026-12-03T17:37:18.392396+00:00",
+        "changes": {
+            "experience": {
+                "old": "без опыта (Junior)",
+                "new": "коммерческий опыт не требуется"
+            },
+            "description": {
+                "old": "Создание пользовательских интерфейсов на React для платформы управления AI-агентами.",
+                "new": "Создание интерфейсов на React для платформы управления запусками AI-агентов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "7ccb4701-0a78-54d5-be95-63dbf6d7d4ef",
+        "changed_at": "2026-12-03T17:37:18.394636+00:00",
+        "changes": {
+            "work_format": {
+                "old": "гибрид (возможна удалённая работа)",
+                "new": "гибрид / удалённо"
+            },
+            "description": {
+                "old": "Участие в проработке, планировании и оценке задач, проектирование и разработка архитектуры приложений, ревью кода. Опыт разработки SPA от 3 лет на React, Redux/MobX.",
+                "new": "Разработка SPA на React для цифровых решений ритейла X5 Group."
+            }
+        }
+    },
+    {
+        "vacancy_id": "61e22e90-a7a9-57c0-b2a9-bedad01b5083",
+        "changed_at": "2026-12-03T17:37:18.396877+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (удалённо или офис)",
+                "new": "Москва (удалённо/офис)"
+            },
+            "experience": {
+                "old": "от 4 лет (Senior)",
+                "new": "от 4 лет коммерческой разработки на React"
+            },
+            "work_format": {
+                "old": "удалённо или офис",
+                "new": "удалённо / офис"
+            }
+        }
     }
 ]
