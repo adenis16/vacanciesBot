@@ -4,7 +4,18 @@ from models import Vacancy
 from datetime import datetime, timezone
 # Чтение и запись JSON
 
-def save_vacancies(vacancies, filename="data/vacancies.json"):
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+def save_profile(profile, filename=DATA_DIR / "profile.json"):
+    path = Path(filename)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(profile.model_dump(mode="json"), file, ensure_ascii=False, indent=4)
+
+
+def save_vacancies(vacancies, filename=DATA_DIR / "vacancies.json"):
     vacancy_dicts = [vacancy.model_dump(mode="json") for vacancy in vacancies]
 
     path = Path(filename)
@@ -14,12 +25,7 @@ def save_vacancies(vacancies, filename="data/vacancies.json"):
         json.dump(vacancy_dicts, file, ensure_ascii=False, indent=4)
 
 
-from models import Vacancy
-from pathlib import Path
-import json
-
-
-def load_vacancies(filename="data/vacancies.json"):
+def load_vacancies(filename=DATA_DIR / "vacancies.json"):
     path = Path(filename)
 
     if not path.exists():
@@ -40,7 +46,7 @@ def load_vacancies(filename="data/vacancies.json"):
 
     return vacancies
 
-def save_history(vacancy_id, changes, filename="data/history.json"):
+def save_history(vacancy_id, changes, filename=DATA_DIR / "history.json"):
     if not changes:
         return
 
@@ -69,7 +75,7 @@ def save_history(vacancy_id, changes, filename="data/history.json"):
             indent=4,
             default=str
         )
-def save_ranking(ranked_vacancies, filename="data/ranking.json"):
+def save_ranking(ranked_vacancies, filename=DATA_DIR / "ranking.json"):
     path = Path(filename)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -93,7 +99,7 @@ def save_ranking(ranked_vacancies, filename="data/ranking.json"):
     with open(path, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=4)
 
-def load_ranking(filename="data/ranking.json"):
+def load_ranking(filename=DATA_DIR / "ranking.json"):
     path = Path(filename)
 
     if not path.exists():
@@ -103,5 +109,3 @@ def load_ranking(filename="data/ranking.json"):
         data = json.load(file)
 
     return data.get("items", [])
-
-    

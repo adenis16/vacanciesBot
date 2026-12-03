@@ -1,7 +1,8 @@
+from collections import Counter
+
 from pydantic import ValidationError
 from models import Vacancy
 from storage import save_vacancies, load_vacancies, save_history
-from datetime import datetime, timezone
 import re
 
 
@@ -17,83 +18,95 @@ def is_duplicate(new_vacancy, existing_vacancies):
                 return True
     return False
 
-def merge_vacancies(new_vacancies, existing_vacancies):
+def merge_vacancies(
+    new_vacancies, existing_vacancies, *, history_entries=None, matched_indexes=None
+):
     merged_vacancies = existing_vacancies.copy()
+    changes_to_save = []
 
     for new_vacancy in new_vacancies:
-        duplicate_index = None
+        vacancy_index = None
 
         # Ищем дубликат
         for index, old_vacancy in enumerate(merged_vacancies):
             if is_duplicate(new_vacancy, [old_vacancy]):
-                duplicate_index = index
+                vacancy_index = index
                 break
 
         # Если дубликат не найден — добавляем новую вакансию
-        if duplicate_index is None:
+        if vacancy_index is None:
+            vacancy_index = len(merged_vacancies)
             merged_vacancies.append(new_vacancy)
 
         # Если найден — обновляем существующую
         else:
-            old_vacancy = merged_vacancies[duplicate_index]
+            old_vacancy = merged_vacancies[vacancy_index]
 
             # Определяем изменения
             changes = get_vacancy_changes(old_vacancy, new_vacancy)
 
-            # Сохраняем изменения в истории
             if changes:
-                save_history(old_vacancy.vacancy_id, changes)
+                merged_vacancies[vacancy_index] = update_vacancy(
+                    old_vacancy, new_vacancy, changes=changes
+                )
+                changes_to_save.append((old_vacancy.vacancy_id, changes))
 
-            # Обновляем вакансию
-            updated_vacancy = update_vacancy(
-                old_vacancy,
-                new_vacancy
-            )
+        if matched_indexes is not None:
+            matched_indexes.append(vacancy_index)
 
-            merged_vacancies[duplicate_index] = updated_vacancy
+    if history_entries is None:
+        for vacancy_id, changes in changes_to_save:
+            save_history(vacancy_id, changes)
+    else:
+        history_entries.extend(changes_to_save)
 
     return merged_vacancies
 
-def update_vacancy(old_vacancy, new_vacancy):
+def update_vacancy(old_vacancy, new_vacancy, *, changes=None):
     old_data = old_vacancy.model_dump()
-    new_data = new_vacancy.model_dump()
+    if changes is None:
+        changes = get_vacancy_changes(old_vacancy, new_vacancy)
 
-    protected_fields = {
-        "vacancy_id",
-        "source",
-        "source_id",
-        "collected_at"
-    }
-
-    for field, value in new_data.items():
-        if field in protected_fields:
-            continue
-
-        if value is not None:
-            old_data[field] = value
-
+    old_data.update({field: change["new"] for field, change in changes.items()})
     return Vacancy(**old_data)
     
 
 def update_vacancies(new_vacancies):
     valid_vacancies = []
-    invalid_vacancies = []
+    invalid_count = 0
+    invalid_fields = Counter()
 
     for item in new_vacancies:
         try:
-            vacancy = Vacancy(**item)
+            vacancy = Vacancy.model_validate(item)
             valid_vacancies.append(vacancy)
         except ValidationError as error:
-            invalid_vacancies.append({"data": item, "errors": error.errors()})
+            invalid_count += 1
+            invalid_fields.update({
+                str(entry["loc"][0]) if entry["loc"] else "запись целиком"
+                for entry in error.errors(include_input=False)
+            })
 
-    existing_vacancies_dict = load_vacancies()
-    existing_vacancies = [Vacancy(**item) for item in existing_vacancies_dict]
-    merged_vacancies = merge_vacancies(valid_vacancies, existing_vacancies)
-    save_vacancies(merged_vacancies)
+    existing_vacancies = load_vacancies()
+    history_entries = []
+    matched_indexes = []
+    merged_vacancies = merge_vacancies(
+        valid_vacancies,
+        existing_vacancies,
+        history_entries=history_entries,
+        matched_indexes=matched_indexes,
+    )
+    if merged_vacancies != existing_vacancies:
+        save_vacancies(merged_vacancies)
+        for vacancy_id, changes in history_entries:
+            save_history(vacancy_id, changes)
+
     return {
         "valid": len(valid_vacancies),
-        "invalid": len(invalid_vacancies),
-        "total": len(merged_vacancies)
+        "invalid": invalid_count,
+        "invalid_fields": dict(invalid_fields.most_common()),
+        "total": len(merged_vacancies),
+        "vacancies": [merged_vacancies[index] for index in dict.fromkeys(matched_indexes)],
     }
 
 def get_vacancy_changes(old_vacancy, new_vacancy): 
@@ -107,24 +120,32 @@ def get_vacancy_changes(old_vacancy, new_vacancy):
         "collected_at"
     }
 
-    changes = {}
+    updates = {
+        field: value
+        for field, value in new_data.items()
+        if field not in protected_fields and value is not None and value != []
+    }
 
-    for field, new_value in new_data.items():
-        if field in protected_fields:
-            continue
+    old_currency = (old_vacancy.currency or "").strip().upper()
+    new_currency = (new_vacancy.currency or "").strip().upper()
+    if old_currency and new_currency and old_currency != new_currency:
+        updates.setdefault("salary_min", None)
+        updates.setdefault("salary_max", None)
 
-        if new_value is None:
-            continue
+    salary_min = updates.get("salary_min", old_vacancy.salary_min)
+    salary_max = updates.get("salary_max", old_vacancy.salary_max)
+    if salary_min is not None and salary_max is not None and salary_min > salary_max:
+        # При конфликте сохраняем новую границу и убираем устаревшую.
+        if new_vacancy.salary_min is None:
+            updates["salary_min"] = None
+        elif new_vacancy.salary_max is None:
+            updates["salary_max"] = None
 
-        old_value = old_data[field]
-
-        if old_value != new_value:
-            changes[field] = {
-                "old": old_value,
-                "new": new_value
-            }
-
-    return changes
+    return {
+        field: {"old": old_data[field], "new": value}
+        for field, value in updates.items()
+        if old_data[field] != value
+    }
 
 def parse_experience(value):
     if not value:
@@ -158,6 +179,12 @@ def parse_experience(value):
 
     if match:
         return 0.0, float(match.group(1))
+
+    # Точный опыт: 2 года, 1.5 лет, 2 years
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)(?:\s*(?:год|года|лет|years?))?", value)
+    if match:
+        years = float(match.group(1))
+        return years, years
 
     return None
 
@@ -200,61 +227,105 @@ def compare_experience(candidate_experience, vacancy_experience):
     return 0
 
 
+
 def calculate_score(vacancy, profile):
     score = 0
     max_score = 0
     details = {}
 
-    # 1. Обязательные навыки
+    # 1. Навыки — 40 баллов
     vacancy_skills = {
-        skill.lower() for skill in vacancy.required_skills
+        skill.lower().strip()
+        for skill in vacancy.required_skills
     }
+
     profile_skills = {
-        skill.lower() for skill in profile.get("required_skills", [])
+        skill.lower().strip()
+        for skill in profile.get("required_skills", [])
     }
 
     if vacancy_skills and profile_skills:
         matched_skills = vacancy_skills & profile_skills
 
-        points = 40 * len(matched_skills) / len(profile_skills)
+        # 25 баллов — совпадение с навыками кандидата
+        candidate_match = (
+            25 * len(matched_skills) / len(profile_skills)
+        )
 
-        score += points
+        # 15 баллов — покрытие требований вакансии
+        vacancy_coverage = (
+            15 * len(matched_skills) / len(vacancy_skills)
+        )
+
+        skill_points = candidate_match + vacancy_coverage
+
+        score += skill_points
         max_score += 40
 
         details["required_skills"] = {
-            "score": round(points, 2),
+            "score": round(skill_points, 2),
             "max_score": 40,
             "matched": sorted(matched_skills),
-            "missing": sorted(profile_skills - vacancy_skills)
+            "missing_from_candidate": sorted(
+                vacancy_skills - profile_skills
+            ),
+            "missing_from_vacancy": sorted(
+                profile_skills - vacancy_skills
+            )
         }
     else:
         details["required_skills"] = None
 
-    # 2. Минимальная зарплата
-    salary_min = profile.get("salary_min")
+    # 2. Минимальная зарплата — 15 баллов
+    candidate_salary_min = profile.get("salary_min")
+    vacancy_salary_min = vacancy.salary_min
+    candidate_currency = (profile.get("currency") or "").strip().upper()
+    vacancy_currency = (vacancy.currency or "").strip().upper()
+    currency_aliases = {"RUR": "RUB"}
+    same_currency = currency_aliases.get(candidate_currency, candidate_currency) == (
+        currency_aliases.get(vacancy_currency, vacancy_currency)
+    )
 
-    if vacancy.salary_min is not None and salary_min is not None:
-        points = 15 if vacancy.salary_min >= salary_min else 0
+    if (
+        same_currency
+        and candidate_salary_min is not None
+        and vacancy_salary_min is not None
+    ):
+        if vacancy_salary_min >= candidate_salary_min:
+            points = 15
+        elif vacancy_salary_min >= candidate_salary_min * 0.9:
+            points = 10
+        elif vacancy_salary_min >= candidate_salary_min * 0.7:
+            points = 5
+        else:
+            points = 0
 
         score += points
         max_score += 15
 
         details["salary_min"] = {
             "score": points,
-            "max_score": 15
+            "max_score": 15,
+            "candidate_min": candidate_salary_min,
+            "vacancy_min": vacancy_salary_min
         }
     else:
         details["salary_min"] = None
 
-    # 3. Максимальная зарплата
-    salary_max = profile.get("salary_max")
+    # 3. Максимальная зарплата — 15 баллов
+    candidate_salary_max = profile.get("salary_max")
+    vacancy_salary_max = vacancy.salary_max
 
-    if vacancy.salary_max is not None and salary_max is not None:
-        if vacancy.salary_max >= salary_max:
+    if (
+        same_currency
+        and candidate_salary_max is not None
+        and vacancy_salary_max is not None
+    ):
+        if vacancy_salary_max >= candidate_salary_max:
             points = 15
-        elif vacancy.salary_max >= salary_max * 0.9:
+        elif vacancy_salary_max >= candidate_salary_max * 0.9:
             points = 10
-        elif vacancy.salary_max >= salary_max * 0.7:
+        elif vacancy_salary_max >= candidate_salary_max * 0.7:
             points = 5
         else:
             points = 0
@@ -264,19 +335,21 @@ def calculate_score(vacancy, profile):
 
         details["salary_max"] = {
             "score": points,
-            "max_score": 15
+            "max_score": 15,
+            "candidate_max": candidate_salary_max,
+            "vacancy_max": vacancy_salary_max
         }
     else:
         details["salary_max"] = None
 
-    # 4. Опыт
+    # 4. Опыт — 15 баллов
     candidate_experience = profile.get("experience")
     vacancy_experience = vacancy.experience
 
     experience_points = compare_experience(
         candidate_experience,
         vacancy_experience
-        )
+    )
 
     if experience_points is not None:
         score += experience_points
@@ -285,47 +358,73 @@ def calculate_score(vacancy, profile):
         details["experience"] = {
             "score": experience_points,
             "max_score": 15
-    }
+        }
     else:
         details["experience"] = None
 
-    # 5. Местоположение
-    if vacancy.work_format != "remote":
-        location = profile.get("location")
+    # 5. Формат работы — 15 баллов
+    candidate_format = profile.get("work_format")
+    vacancy_format = vacancy.work_format
 
-        if vacancy.location and location:
-            points = (
-                15
-                if vacancy.location.lower() == location.lower()
-                else 0
-            )
+    if candidate_format and vacancy_format:
+        candidate_format = candidate_format.lower().strip()
+        vacancy_format = vacancy_format.lower().strip()
 
+        format_aliases = {
+            "удаленная работа": "remote",
+            "удаленно": "remote",
+            "удаленка": "remote",
+            "гибрид": "hybrid",
+            "гибридный": "hybrid",
+            "гибридный формат": "hybrid",
+            "офис": "office",
+            "в офисе": "office",
+        }
+
+        candidate_kind = format_aliases.get(candidate_format.replace("ё", "е"), candidate_format)
+        vacancy_kind = format_aliases.get(vacancy_format.replace("ё", "е"), vacancy_format)
+        known_formats = {"remote", "hybrid", "office"}
+
+        if candidate_kind in known_formats and vacancy_kind in known_formats:
+            if candidate_kind == vacancy_kind:
+                points = 15
+            elif "hybrid" in (candidate_kind, vacancy_kind):
+                points = 10
+            else:
+                points = 0
             score += points
             max_score += 15
 
-            details["location"] = {
+            details["work_format"] = {
                 "score": points,
-                "max_score": 15
+                "max_score": 15,
+                "candidate_preference": candidate_format,
+                "vacancy_format": vacancy_format
             }
         else:
-            details["location"] = None
+            details["work_format"] = None
     else:
-        details["location"] = None
+        details["work_format"] = None
 
+    # 6. Если нет данных для оценки
     if max_score == 0:
         return {
             "score": None,
             "details": details,
-            "available_points": 0
+            "available_points": 0,
+            "coverage": 0
         }
-    coverage = round(max_score, 2)
+
+    # Итоговая оценка и покрытие критериев
+    coverage = round(max_score / 100 * 100, 2)
 
     return {
         "score": round(score / max_score * 100, 2),
         "details": details,
         "available_points": max_score,
         "coverage": coverage
-}
+    }
+
 
 
 def rank_vacancies(vacancies, profile, min_coverage=50):

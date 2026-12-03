@@ -1,57 +1,926 @@
 [
     {
-        "vacancy_id": "vacancy_123",
-        "changed_at": "2026-11-19T19:13:25.358463+00:00",
+        "vacancy_id": "ff762738-a7c3-5ec5-9048-c2bcc8082534",
+        "changed_at": "2026-12-03T15:01:32.893410+00:00",
         "changes": {
-            "salary_min": {
-                "old": 150000,
-                "new": 180000
+            "title": {
+                "old": "Инженер-программист (C++/Python)",
+                "new": "Стажер-программист"
+            },
+            "company": {
+                "old": "Автономные Технологии",
+                "new": "Figma"
+            },
+            "experience": {
+                "old": "от 3-х лет",
+                "new": "Опыт не нужен"
             },
             "work_format": {
-                "old": "office",
-                "new": "hybrid"
+                "old": "В офисе/На объекте",
+                "new": "Удалённая работа"
+            },
+            "required_skills": {
+                "old": [
+                    "C++",
+                    "Python 3"
+                ],
+                "new": [
+                    "C++",
+                    "JavaScript",
+                    "Python",
+                    "Java"
+                ]
+            },
+            "description": {
+                "old": "Разработка и поддержка ПО для встраиваемых систем (OrangePi, микроконтроллеры STM, ESP и др.), оптимизация и рефакторинг.",
+                "new": "Полностью встроиться в инженерную команду Figma, написание чистого кода с пониманием базовых CS-концепций."
             }
         }
     },
     {
-        "vacancy_id": "vac_001",
-        "changed_at": "2026-11-19T19:26:24.983442+00:00",
+        "vacancy_id": "ff762738-a7c3-5ec5-9048-c2bcc8082534",
+        "changed_at": "2026-12-03T15:01:32.894920+00:00",
         "changes": {
-            "salary_min": {
-                "old": 150000,
-                "new": 180000
+            "title": {
+                "old": "Стажер-программист",
+                "new": "Vizrt разработчик"
             },
-            "salary_max": {
-                "old": 220000,
-                "new": 250000
+            "company": {
+                "old": "Figma",
+                "new": "Матч ТВ"
+            },
+            "work_format": {
+                "old": "Удалённая работа",
+                "new": "В офисе/На объекте"
             },
             "required_skills": {
                 "old": [
+                    "C++",
+                    "JavaScript",
                     "Python",
-                    "FastAPI",
-                    "PostgreSQL"
+                    "Java"
+                ],
+                "new": [
+                    "C++",
+                    "Java",
+                    "Python",
+                    "скрипты Vizrt"
+                ]
+            },
+            "description": {
+                "old": "Полностью встроиться в инженерную команду Figma, написание чистого кода с пониманием базовых CS-концепций.",
+                "new": "Работа с системой real-time бродкаст-графики на базе Vizrt, разработка и настройка 3D-сцен и 2D шаблонов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "ff762738-a7c3-5ec5-9048-c2bcc8082534",
+        "changed_at": "2026-12-03T15:01:32.895823+00:00",
+        "changes": {
+            "title": {
+                "old": "Vizrt разработчик",
+                "new": "Gameplay Developer"
+            },
+            "company": {
+                "old": "Матч ТВ",
+                "new": "Леста Игры"
+            },
+            "experience": {
+                "old": "Опыт не нужен",
+                "new": "Старт карьеры"
+            },
+            "required_skills": {
+                "old": [
+                    "C++",
+                    "Java",
+                    "Python",
+                    "скрипты Vizrt"
+                ],
+                "new": [
+                    "Python"
+                ]
+            },
+            "description": {
+                "old": "Работа с системой real-time бродкаст-графики на базе Vizrt, разработка и настройка 3D-сцен и 2D шаблонов.",
+                "new": "Активное взаимодействие с другими разработчиками и геймдизайнерами, написание технической документации, основная часть разработки на Python."
+            }
+        }
+    },
+    {
+        "vacancy_id": "ff762738-a7c3-5ec5-9048-c2bcc8082534",
+        "changed_at": "2026-12-03T15:01:32.896909+00:00",
+        "changes": {
+            "title": {
+                "old": "Gameplay Developer",
+                "new": "Фронтенд разработчик/UX|UI дизайнер"
+            },
+            "company": {
+                "old": "Леста Игры",
+                "new": "ПИК"
+            },
+            "required_skills": {
+                "old": [
+                    "Python"
                 ],
                 "new": [
                     "Python",
-                    "FastAPI",
-                    "PostgreSQL",
-                    "SQLAlchemy"
+                    "REST API",
+                    "WebSocket"
+                ]
+            },
+            "description": {
+                "old": "Активное взаимодействие с другими разработчиками и геймдизайнерами, написание технической документации, основная часть разработки на Python.",
+                "new": "Интеграция с бэкендом: соединение фронтенда с Python-бэкендом и MCP-сервером через REST API / WebSocket, обеспечение стабильности и отзывчивости."
+            }
+        }
+    },
+    {
+        "vacancy_id": "4be9a754-fe45-5402-bb2d-7c81c00ee0d8",
+        "changed_at": "2026-12-03T15:35:35.854466+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (удалённо)",
+                "new": "Москва (удалённо из любой точки мира)"
+            },
+            "experience": {
+                "old": "более 6 лет",
+                "new": "более 6 лет (в описании — от 8 лет коммерческой frontend-разработки)"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "Feature-Sliced Design",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "Vitest",
+                    "Testing Library"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript (strict mode)",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "Feature-Sliced Design (FSD)",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "адаптивная вёрстка",
+                    "Vitest",
+                    "Testing Library",
+                    "оптимизация производительности (Web Vitals, бандл)",
+                    "CI/CD",
+                    "код-ревью"
                 ]
             },
             "optional_skills": {
                 "old": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "White Label",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
                     "Docker",
-                    "Redis"
+                    "nginx",
+                    "Kubernetes",
+                    "Claude Code",
+                    "Cursor"
                 ],
                 "new": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "мультибрендовые и White Label продукты",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "инструменты аналитики",
                     "Docker",
-                    "Redis",
-                    "Celery"
+                    "nginx",
+                    "Kubernetes",
+                    "техническое лидерство",
+                    "AI-инструменты (Claude Code, Cursor)"
                 ]
             },
             "description": {
-                "old": "Разработка backend-сервисов",
-                "new": "Разработка высоконагруженных backend-сервисов"
+                "old": "Разработка и развитие продуктового функционала в iGaming, проектирование сложных интерфейсов (mobile-first), развитие архитектуры на FSD, оптимизация производительности, развитие UI-кита, автотесты, код-ревью. Опыт коммерческой frontend-разработки от 8 лет.",
+                "new": "Разработка и развитие продуктового функционала iGaming-направления: сложные адаптивные интерфейсы (mobile-first), архитектура на Feature-Sliced Design, рефакторинг легаси, оптимизация производительности, развитие внутреннего UI-кита, автоматизированные тесты на Vitest и Testing Library, участие в код-ревью и архитектурных решениях. Удалённый формат, гибкий график, оплата с привязкой к USD, техника для работы, 28 дней отпуска."
+            }
+        }
+    },
+    {
+        "vacancy_id": "a2a6ed0e-c10e-509c-9897-d0e0f5fc65a2",
+        "changed_at": "2026-12-03T15:35:35.856272+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва",
+                "new": "Москва (Арбатская, Баррикадная, Краснопресненская, Смоленская)"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript",
+                    "REST API",
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "Vite",
+                    "Webpack",
+                    "Git",
+                    "Jest",
+                    "Vitest",
+                    "React Testing Library",
+                    "Playwright",
+                    "Cypress",
+                    "Figma",
+                    "Docker"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript (асинхронность, promises, event loop, модули)",
+                    "React Router",
+                    "управление состоянием",
+                    "REST API",
+                    "HTTP",
+                    "JSON",
+                    "WebSocket",
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "адаптивная и семантическая вёрстка",
+                    "Vite или Webpack",
+                    "Git",
+                    "GitHub/GitLab",
+                    "CI/CD",
+                    "Jest или Vitest",
+                    "React Testing Library",
+                    "Playwright или Cypress",
+                    "Figma",
+                    "Docker (локальная разработка)"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "Next.js",
+                    "SSR",
+                    "Server Components",
+                    "Vue",
+                    "Angular",
+                    "GraphQL",
+                    "OpenAPI",
+                    "Swagger",
+                    "Redux",
+                    "Zustand",
+                    "MobX",
+                    "TanStack Query",
+                    "Storybook",
+                    "микрофронтенды",
+                    "WebSockets",
+                    "Kubernetes",
+                    "Linux",
+                    "WebGL",
+                    "Canvas",
+                    "Three.js",
+                    "LLM",
+                    "RAG"
+                ],
+                "new": [
+                    "Next.js",
+                    "SSR / Server Components",
+                    "Vue",
+                    "Angular",
+                    "GraphQL",
+                    "OpenAPI / Swagger",
+                    "Redux",
+                    "Zustand",
+                    "MobX",
+                    "TanStack Query",
+                    "Storybook",
+                    "дизайн-системы",
+                    "микрофронтенды",
+                    "real-time интерфейсы",
+                    "Kubernetes",
+                    "Linux",
+                    "WebGL",
+                    "Canvas",
+                    "Three.js",
+                    "AI-продукты, LLM, RAG, AI-агенты",
+                    "понимание backend-разработки и баз данных"
+                ]
+            },
+            "description": {
+                "old": "Развитие продуктов экосистемы для IT-специалистов на React и TypeScript: разработка новых функций и интерфейсов, поддержка приложений, UI-kit, интеграция с REST API, тесты, code review, CI/CD.",
+                "new": "Развитие продуктов экосистемы для IT-специалистов (тренажёр собеседований, база вопросов, лайвкодинг, платформа менторов, поиск вакансий): новые функции и интерфейсы на React и TypeScript, переиспользуемые компоненты и UI-kit, проектирование frontend-архитектуры, интеграция с REST API, работа с состоянием и кэшированием, адаптивная вёрстка по макетам Figma, unit/component/E2E-тесты, код-ревью, CI/CD, использование AI-инструментов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "4be9a754-fe45-5402-bb2d-7c81c00ee0d8",
+        "changed_at": "2026-12-03T15:42:08.953583+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (удалённо из любой точки мира)",
+                "new": "Москва"
+            },
+            "experience": {
+                "old": "более 6 лет (в описании — от 8 лет коммерческой frontend-разработки)",
+                "new": "более 6 лет (от 8 лет коммерческой разработки)"
+            },
+            "employment_type": {
+                "old": "Полная занятость",
+                "new": "полная занятость"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript (strict mode)",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "Feature-Sliced Design (FSD)",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "адаптивная вёрстка",
+                    "Vitest",
+                    "Testing Library",
+                    "оптимизация производительности (Web Vitals, бандл)",
+                    "CI/CD",
+                    "код-ревью"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "Vitest",
+                    "Testing Library",
+                    "Feature-Sliced Design"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "мультибрендовые и White Label продукты",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "инструменты аналитики",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes",
+                    "техническое лидерство",
+                    "AI-инструменты (Claude Code, Cursor)"
+                ],
+                "new": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "White Label",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes",
+                    "Claude Code",
+                    "Cursor"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие продуктового функционала iGaming-направления: сложные адаптивные интерфейсы (mobile-first), архитектура на Feature-Sliced Design, рефакторинг легаси, оптимизация производительности, развитие внутреннего UI-кита, автоматизированные тесты на Vitest и Testing Library, участие в код-ревью и архитектурных решениях. Удалённый формат, гибкий график, оплата с привязкой к USD, техника для работы, 28 дней отпуска.",
+                "new": "Разработка и развитие frontend-функционала iGaming-продуктов на React/TypeScript с архитектурой Feature-Sliced Design."
+            }
+        }
+    },
+    {
+        "vacancy_id": "43aeebfc-1cc7-5e28-9bcb-45eebd7afcd4",
+        "changed_at": "2026-12-03T15:42:08.954993+00:00",
+        "changes": {
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "Redux Toolkit",
+                    "RTK Query"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "Redux Toolkit",
+                    "RTK Query",
+                    "Webpack",
+                    "webpack-module-federation",
+                    "адаптивная вёрстка"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "библиотеки UI-компонентов",
+                    "генеративные AI-модели",
+                    "адаптивные интерфейсы",
+                    "Webpack",
+                    "webpack-module-federation",
+                    "оптимизация производительности frontend"
+                ],
+                "new": [
+                    "UI-библиотеки",
+                    "генеративные AI-модели",
+                    "адаптивные интерфейсы под веб и мобильные",
+                    "оптимизация производительности frontend"
+                ]
+            },
+            "description": {
+                "old": "Трайб «ИСУ» создаёт Рабочее место руководителя клиентско-продуктовой команды: дашборд с КПЭ, управление пайплайном сделок, протоколы встреч и Q&A-ассистент. Разработка интерфейсов на React + TypeScript, сборка на Webpack с module federation, управление состоянием через Redux Toolkit / RTK Query.",
+                "new": "Разработка интерфейсов рабочего места руководителя клиентско-продуктовой команды на React + TypeScript в экосистеме Сбера."
+            }
+        }
+    },
+    {
+        "vacancy_id": "a2a6ed0e-c10e-509c-9897-d0e0f5fc65a2",
+        "changed_at": "2026-12-03T15:42:08.956722+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (Арбатская, Баррикадная, Краснопресненская, Смоленская)",
+                "new": "Москва"
+            },
+            "employment_type": {
+                "old": "Полная занятость",
+                "new": "полная занятость"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript (асинхронность, promises, event loop, модули)",
+                    "React Router",
+                    "управление состоянием",
+                    "REST API",
+                    "HTTP",
+                    "JSON",
+                    "WebSocket",
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "адаптивная и семантическая вёрстка",
+                    "Vite или Webpack",
+                    "Git",
+                    "GitHub/GitLab",
+                    "CI/CD",
+                    "Jest или Vitest",
+                    "React Testing Library",
+                    "Playwright или Cypress",
+                    "Figma",
+                    "Docker (локальная разработка)"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "JavaScript",
+                    "REST API",
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "Vite",
+                    "Webpack",
+                    "Git",
+                    "Jest",
+                    "Vitest",
+                    "React Testing Library",
+                    "Playwright",
+                    "Cypress",
+                    "Figma",
+                    "Docker"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "Next.js",
+                    "SSR / Server Components",
+                    "Vue",
+                    "Angular",
+                    "GraphQL",
+                    "OpenAPI / Swagger",
+                    "Redux",
+                    "Zustand",
+                    "MobX",
+                    "TanStack Query",
+                    "Storybook",
+                    "дизайн-системы",
+                    "микрофронтенды",
+                    "real-time интерфейсы",
+                    "Kubernetes",
+                    "Linux",
+                    "WebGL",
+                    "Canvas",
+                    "Three.js",
+                    "AI-продукты, LLM, RAG, AI-агенты",
+                    "понимание backend-разработки и баз данных"
+                ],
+                "new": [
+                    "Next.js",
+                    "SSR",
+                    "Server Components",
+                    "Vue",
+                    "Angular",
+                    "GraphQL",
+                    "OpenAPI",
+                    "Redux",
+                    "Zustand",
+                    "MobX",
+                    "TanStack Query",
+                    "Storybook",
+                    "микрофронтенды",
+                    "WebSockets",
+                    "Kubernetes",
+                    "Linux",
+                    "WebGL",
+                    "Canvas",
+                    "Three.js",
+                    "LLM",
+                    "RAG"
+                ]
+            },
+            "description": {
+                "old": "Развитие продуктов экосистемы для IT-специалистов (тренажёр собеседований, база вопросов, лайвкодинг, платформа менторов, поиск вакансий): новые функции и интерфейсы на React и TypeScript, переиспользуемые компоненты и UI-kit, проектирование frontend-архитектуры, интеграция с REST API, работа с состоянием и кэшированием, адаптивная вёрстка по макетам Figma, unit/component/E2E-тесты, код-ревью, CI/CD, использование AI-инструментов.",
+                "new": "Развитие продуктов экосистемы для IT-специалистов на React и TypeScript с проектированием frontend-архитектуры."
+            }
+        }
+    },
+    {
+        "vacancy_id": "04424cd1-5159-50b1-9e9d-5f767d45d90a",
+        "changed_at": "2026-12-03T15:42:08.958635+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (удалённо)",
+                "new": "Москва"
+            },
+            "employment_type": {
+                "old": "Полная занятость",
+                "new": "полная занятость"
+            },
+            "required_skills": {
+                "old": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript (ES6+)",
+                    "Vue.js",
+                    "Nuxt.js",
+                    "Vuex",
+                    "Pinia",
+                    "SSR",
+                    "REST API",
+                    "UI/UX",
+                    "проектирование архитектуры приложений",
+                    "работа с LLM и ИИ-агентами"
+                ],
+                "new": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript (ES6+)",
+                    "Vue.js",
+                    "Nuxt.js",
+                    "Vuex",
+                    "Pinia",
+                    "SSR",
+                    "REST API",
+                    "ООП",
+                    "ФП",
+                    "SOLID",
+                    "LLM",
+                    "Cursor",
+                    "Claude"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "Jest",
+                    "Mocha",
+                    "Chai",
+                    "механизм реактивности Vue.js",
+                    "backend-технологии",
+                    "Git",
+                    "Node.js",
+                    "npm",
+                    "CSS/SCSS-фреймворки",
+                    "DevOps",
+                    "Docker"
+                ],
+                "new": [
+                    "Jest",
+                    "Mocha",
+                    "Chai",
+                    "Git",
+                    "Node.js",
+                    "npm",
+                    "SCSS",
+                    "Docker",
+                    "DevOps"
+                ]
+            },
+            "description": {
+                "old": "Разработка сайтов, личных кабинетов клиентов и партнёров, админ-панелей для внутренних сервисов финтех-продукта «Небус». Ищем middle+/senior только на Vue и Nuxt (не React).",
+                "new": "Разработка сайтов, личных кабинетов и админ-панелей для финтех-продукта «Небус» на Vue/Nuxt."
+            }
+        }
+    },
+    {
+        "vacancy_id": "67edc1a2-e4e6-58a1-9a83-b4fb1d1c2123",
+        "changed_at": "2026-12-03T15:42:08.961919+00:00",
+        "changes": {
+            "employment_type": {
+                "old": "Полная занятость",
+                "new": "полная занятость"
+            },
+            "optional_skills": {
+                "old": [
+                    "React",
+                    "Next.js",
+                    "микрофронтенды",
+                    "Webpack",
+                    "Vite",
+                    "server-side rendering",
+                    "опыт в медиа и новостных проектах"
+                ],
+                "new": [
+                    "React",
+                    "Next.js",
+                    "микрофронтенды",
+                    "Webpack",
+                    "Vite",
+                    "SSR",
+                    "медиа и новостные проекты"
+                ]
+            },
+            "description": {
+                "old": "Развитие клиентской части Lenta.ru, поддержка существующего frontend-кода, работа с нативным JavaScript и TypeScript, адаптивная вёрстка, работа с Ruby-шаблонами при SSR, участие в переходе на Next.js и микрофронтенды.",
+                "new": "Развитие клиентской части Lenta.ru на нативном JavaScript/TypeScript с постепенным переходом на Next.js."
+            }
+        }
+    },
+    {
+        "vacancy_id": "4be9a754-fe45-5402-bb2d-7c81c00ee0d8",
+        "changed_at": "2026-12-03T17:12:49.002177+00:00",
+        "changes": {
+            "experience": {
+                "old": "более 6 лет (от 8 лет коммерческой разработки)",
+                "new": "более 6 лет"
+            },
+            "employment_type": {
+                "old": "полная занятость",
+                "new": "Полная занятость"
+            },
+            "work_format": {
+                "old": "удалённо",
+                "new": "Удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "Vitest",
+                    "Testing Library",
+                    "Feature-Sliced Design"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "Feature-Sliced Design (FSD)",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "Vitest",
+                    "Testing Library",
+                    "оптимизация производительности (Web Vitals, бандл)",
+                    "CI/CD"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "White Label",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes",
+                    "Claude Code",
+                    "Cursor"
+                ],
+                "new": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "White Label продукты",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes",
+                    "AI-инструменты (Claude Code, Cursor)"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие frontend-функционала iGaming-продуктов на React/TypeScript с архитектурой Feature-Sliced Design.",
+                "new": "Разработка и развитие продуктового фронтенда международной iGaming-компании на React и TypeScript с архитектурой на Feature-Sliced Design, оптимизацией производительности и автотестами."
+            }
+        }
+    },
+    {
+        "vacancy_id": "4be9a754-fe45-5402-bb2d-7c81c00ee0d8",
+        "changed_at": "2026-12-03T17:25:35.497782+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва",
+                "new": "Москва (удалённо)"
+            },
+            "experience": {
+                "old": "более 6 лет",
+                "new": "более 6 лет (от 8 лет)"
+            },
+            "work_format": {
+                "old": "Удалённо",
+                "new": "удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "Feature-Sliced Design (FSD)",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS-модули",
+                    "Vitest",
+                    "Testing Library",
+                    "оптимизация производительности (Web Vitals, бандл)",
+                    "CI/CD"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "TanStack Query",
+                    "Zustand",
+                    "Redux Toolkit",
+                    "React Hook Form",
+                    "Zod",
+                    "WebSocket",
+                    "Socket.IO",
+                    "SCSS"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "White Label продукты",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes",
+                    "AI-инструменты (Claude Code, Cursor)"
+                ],
+                "new": [
+                    "микрофронтенды",
+                    "Module Federation",
+                    "PWA",
+                    "Service Worker",
+                    "Sentry",
+                    "Docker",
+                    "nginx",
+                    "Kubernetes"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие продуктового фронтенда международной iGaming-компании на React и TypeScript с архитектурой на Feature-Sliced Design, оптимизацией производительности и автотестами.",
+                "new": "Разработка и развитие frontend iGaming-продуктов на React/TypeScript с архитектурой FSD и оптимизацией производительности."
+            }
+        }
+    },
+    {
+        "vacancy_id": "43aeebfc-1cc7-5e28-9bcb-45eebd7afcd4",
+        "changed_at": "2026-12-03T17:25:35.500324+00:00",
+        "changes": {
+            "employment_type": {
+                "old": null,
+                "new": "Полная занятость"
+            },
+            "required_skills": {
+                "old": [
+                    "React",
+                    "TypeScript",
+                    "Redux Toolkit",
+                    "RTK Query",
+                    "Webpack",
+                    "webpack-module-federation",
+                    "адаптивная вёрстка"
+                ],
+                "new": [
+                    "React",
+                    "TypeScript",
+                    "Redux Toolkit",
+                    "RTK Query",
+                    "Webpack",
+                    "module federation"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "UI-библиотеки",
+                    "генеративные AI-модели",
+                    "адаптивные интерфейсы под веб и мобильные",
+                    "оптимизация производительности frontend"
+                ],
+                "new": [
+                    "UI-библиотеки",
+                    "генеративные AI-модели",
+                    "адаптивные интерфейсы"
+                ]
+            },
+            "description": {
+                "old": "Разработка интерфейсов рабочего места руководителя клиентско-продуктовой команды на React + TypeScript в экосистеме Сбера.",
+                "new": "Разработка интерфейсов рабочего места руководителя на React и TypeScript с микрофронтендной архитектурой."
+            }
+        }
+    },
+    {
+        "vacancy_id": "61e22e90-a7a9-57c0-b2a9-bedad01b5083",
+        "changed_at": "2026-12-03T17:25:35.502788+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (офис или удалённо)",
+                "new": "Москва (удалённо или офис)"
+            },
+            "experience": {
+                "old": "от 4 лет",
+                "new": "от 4 лет (Senior)"
+            },
+            "employment_type": {
+                "old": null,
+                "new": "Полная занятость"
+            },
+            "work_format": {
+                "old": "офис или удалённо",
+                "new": "удалённо или офис"
+            },
+            "optional_skills": {
+                "old": [
+                    "TypeScript",
+                    "unit-тесты",
+                    "Node.js",
+                    "CI/CD",
+                    "GitLab"
+                ],
+                "new": [
+                    "TypeScript",
+                    "unit-тесты",
+                    "Node.js",
+                    "CI/CD (GitLab)"
+                ]
+            },
+            "description": {
+                "old": "Разработка клиентских и внутренних интерфейсов и инструментов для сервисов Т-Банка (интернет-банк, инвестиции, обучающие курсы, поиск авиарейсов и отелей, терминалы и банкоматы), внедрение новых технологий и практик.",
+                "new": "Разработка клиентских и внутренних интерфейсов на React для сервисов Т-Банка."
             }
         }
     }
