@@ -1,753 +1,157 @@
 {
-    "calculated_at": "2026-12-03T17:42:24.819707+00:00",
+    "calculated_at": "2026-12-07T05:35:06.035547+00:00",
     "items": [
         {
             "vacancy": {
-                "vacancy_id": "a2a6ed0e-c10e-509c-9897-d0e0f5fc65a2",
+                "vacancy_id": "d8168089-5764-5eda-a7b2-b098c1baf6c7",
                 "source": "hh.ru",
-                "source_id": "140127086",
-                "url": "https://hh.ru/vacancy/140127086",
+                "source_id": "138835857",
+                "url": "https://hh.ru/vacancy/138835857",
                 "title": "Frontend-разработчик",
-                "company": "YeaHub",
+                "company": "101XP",
                 "location": "Москва",
-                "salary_min": 204000,
-                "salary_max": 316100,
-                "currency": "RUB",
-                "experience": "3–6 лет",
+                "salary_min": null,
+                "salary_max": null,
+                "currency": null,
+                "experience": "1–3 года",
                 "employment_type": "Полная занятость",
-                "work_format": "офис / удалённо / гибрид",
+                "work_format": "удалённо",
                 "required_skills": [
-                    "React",
-                    "TypeScript",
                     "JavaScript",
-                    "React Router",
-                    "REST API",
-                    "HTML",
-                    "CSS",
-                    "SCSS",
-                    "Vite",
-                    "Webpack",
-                    "Git",
-                    "Jest",
-                    "Vitest",
-                    "React Testing Library",
-                    "Playwright",
-                    "Cypress",
-                    "Figma",
-                    "Docker"
-                ],
-                "optional_skills": [
-                    "Next.js",
-                    "SSR",
-                    "Server Components",
-                    "Vue",
+                    "TypeScript",
                     "Angular",
-                    "GraphQL",
-                    "OpenAPI",
-                    "Redux",
-                    "Zustand",
-                    "MobX",
-                    "TanStack Query",
-                    "Storybook",
-                    "микрофронтенды",
-                    "WebSockets",
-                    "Kubernetes",
-                    "Linux",
-                    "WebGL",
-                    "Canvas",
-                    "Three.js",
-                    "LLM",
-                    "RAG"
-                ],
-                "description": "Развитие продуктов экосистемы для IT-специалистов на React и TypeScript с проектированием frontend-архитектуры.",
-                "published_at": "2026-12-03",
-                "collected_at": "2026-12-03T15:32:16.892277Z"
-            },
-            "score": 82.35,
-            "details": {
-                "required_skills": {
-                    "score": 25.0,
-                    "max_score": 40,
-                    "matched": [
-                        "css",
-                        "html",
-                        "javascript",
-                        "react",
-                        "typescript"
-                    ],
-                    "missing_from_candidate": [
-                        "cypress",
-                        "docker",
-                        "figma",
-                        "git",
-                        "jest",
-                        "playwright",
-                        "react router",
-                        "react testing library",
-                        "rest api",
-                        "scss",
-                        "vite",
-                        "vitest",
-                        "webpack"
-                    ],
-                    "missing_from_vacancy": [
-                        "redux"
-                    ]
-                },
-                "salary_min": {
-                    "score": 15,
-                    "max_score": 15,
-                    "candidate_min": 200000,
-                    "vacancy_min": 204000
-                },
-                "salary_max": {
-                    "score": 15,
-                    "max_score": 15,
-                    "candidate_max": 280000,
-                    "vacancy_max": 316100
-                },
-                "experience": {
-                    "score": 15,
-                    "max_score": 15
-                },
-                "work_format": null
-            },
-            "available_points": 85,
-            "coverage": 85.0,
-            "analysis": {
-                "summary": "Frontend-разработчик в YeaHub: развитие продуктов экосистемы для IT-специалистов на React и TypeScript, проектирование frontend-архитектуры. Москва, полная занятость, формат офис/удалённо/гибрид, опыт 3–6 лет, зарплата 204000–316100 RUB.",
-                "strengths": [
-                    "Зарплатный диапазон перекрывает ожидания кандидата и превышает верхнюю границу.",
-                    "Совпадает основа стека: React, TypeScript, JavaScript, HTML, CSS.",
-                    "Вакансия допускает удалённый формат, что соответствует предпочтениям кандидата.",
-                    "Опыт 3–6 лет соответствует профилю кандидата.",
-                    "Широкий список optional-навыков даёт потенциал для профессионального роста."
-                ],
-                "risks": [
-                    "В обязательных требованиях много инструментов, отсутствующих в профиле кандидата: Git, REST API, тестирование, сборщики, Docker, Figma, React Router, SCSS и др.",
-                    "Требуется подтвердить практический опыт с тестовыми фреймворками и инфраструктурными инструментами.",
-                    "Формат включает офис/гибрид в Москве — нужно уточнить условия удалённой работы.",
-                    "Информации о команде, процессах и бенефитах компании недостаточно.",
-                    "Дата публикации 2026-12-03 требует проверки актуальности вакансии."
-                ],
-                "recommendation": "Вакансия хорошо подходит по ключевому стеку, опыту и зарплате. Рекомендуется откликнуться, но заранее подготовить подтверждение опыта по недостающим обязательным инструментам и уточнить условия удалённого формата."
-            }
-        },
-        {
-            "vacancy": {
-                "vacancy_id": "7ccb4701-0a78-54d5-be95-63dbf6d7d4ef",
-                "source": "hh.ru",
-                "source_id": "139103620",
-                "url": "https://hh.ru/vacancy/139103620",
-                "title": "Frontend Developer (React) Middle/Senior",
-                "company": "X5 Tech",
-                "location": "Москва",
-                "salary_min": null,
-                "salary_max": null,
-                "currency": null,
-                "experience": "3–6 лет",
-                "employment_type": "Полная занятость",
-                "work_format": "гибрид / удалённо",
-                "required_skills": [
-                    "JavaScript",
-                    "TypeScript",
-                    "React",
-                    "Redux",
-                    "MobX",
-                    "Figma"
-                ],
-                "optional_skills": [
-                    "Ant Design",
-                    "дизайн-системы",
-                    "понимание backend и инфраструктуры"
-                ],
-                "description": "Разработка SPA на React для цифровых решений ритейла X5 Group.",
-                "published_at": "2026-11-03",
-                "collected_at": "2026-12-03T15:32:16.892277Z"
-            },
-            "score": 75.76,
-            "details": {
-                "required_skills": {
-                    "score": 26.67,
-                    "max_score": 40,
-                    "matched": [
-                        "javascript",
-                        "react",
-                        "redux",
-                        "typescript"
-                    ],
-                    "missing_from_candidate": [
-                        "figma",
-                        "mobx"
-                    ],
-                    "missing_from_vacancy": [
-                        "css",
-                        "html"
-                    ]
-                },
-                "salary_min": null,
-                "salary_max": null,
-                "experience": {
-                    "score": 15,
-                    "max_score": 15
-                },
-                "work_format": null
-            },
-            "available_points": 55,
-            "coverage": 55.0,
-            "analysis": {
-                "summary": "Вакансия Frontend Developer (React) Middle/Senior в X5 Tech: разработка SPA на React для цифровых решений ритейла. Основной стек — JavaScript, TypeScript, React, Redux, дополнительно MobX и Figma; формат указан как гибрид / удалённо, занятость полная.",
-                "strengths": [
-                    "Основной стек вакансии совпадает с ключевыми навыками кандидата: JavaScript, TypeScript, React и Redux.",
-                    "Опыт кандидата 4 года попадает в диапазон 3–6 лет, указанный в вакансии.",
-                    "Вакансия допускает удалённый формат, что соответствует предпочтению кандидата.",
-                    "Крупная компания X5 Tech и задача разработки SPA для цифровых решений ритейла могут быть интересны с точки зрения масштаба проектов.",
-                    "Дополнительные навыки вроде Ant Design, дизайн-систем и понимания backend/инфраструктуры могут стать плюсом при отклике, хотя не являются обязательными."
-                ],
-                "risks": [
-                    "Зарплата в вакансии не указана, поэтому соответствие ожиданиям кандидата по доходу нужно уточнять отдельно.",
-                    "В обязательных навыках указаны MobX и Figma, которых нет в профиле кандидата; это может повлиять на конкурентность отклика.",
-                    "Формат работы указан как гибрид / удалённо, поэтому не гарантировано полностью удалённое сотрудничество без посещения офиса.",
-                    "Локация вакансии — Москва; если гибрид предполагает офисные дни, это может быть ограничением для кандидата.",
-                    "Дата публикации вакансии — 2026-11-03, а собрана она 2026-12-03; актуальность вакансии на текущий момент стоит проверить."
-                ],
-                "recommendation": "Вакансия хорошо подходит по основному стеку и опыту. Рекомендую откликаться, но предварительно уточнить зарплатный диапазон, реальный формат работы и насколько критичны MobX и Figma. При отклике стоит подчеркнуть опыт с React, Redux, TypeScript и, если есть, знакомство с дизайн-системами или Ant Design."
-            }
-        },
-        {
-            "vacancy": {
-                "vacancy_id": "e9449da8-6960-5121-8e96-906e58e87cb2",
-                "source": "hh.uz",
-                "source_id": "134598590",
-                "url": "https://hh.uz/vacancy/134598590",
-                "title": "Фронтенд-разработчик | Frontend React + TypeScript",
-                "company": "ROSSKO",
-                "location": "Москва",
-                "salary_min": 260000,
-                "salary_max": 300000,
-                "currency": "RUB",
-                "experience": "3–6 лет",
-                "employment_type": "Полная занятость",
-                "work_format": "удалённо",
-                "required_skills": [
-                    "React",
-                    "TypeScript",
-                    "REST",
-                    "WebSocket",
-                    "code review"
-                ],
-                "optional_skills": [
-                    "Jest",
-                    "React Testing Library",
-                    "Playwright",
-                    "Cypress",
-                    "performance-оптимизация",
-                    "другие frontend-фреймворки"
-                ],
-                "description": "Разработка и развитие адаптивных интерфейсов продуктовой команды на React и TypeScript.",
-                "published_at": "2026-06-26",
-                "collected_at": "2026-12-03T17:37:18.376909Z"
-            },
-            "score": 69.8,
-            "details": {
-                "required_skills": {
-                    "score": 14.33,
-                    "max_score": 40,
-                    "matched": [
-                        "react",
-                        "typescript"
-                    ],
-                    "missing_from_candidate": [
-                        "code review",
-                        "rest",
-                        "websocket"
-                    ],
-                    "missing_from_vacancy": [
-                        "css",
-                        "html",
-                        "javascript",
-                        "redux"
-                    ]
-                },
-                "salary_min": {
-                    "score": 15,
-                    "max_score": 15,
-                    "candidate_min": 200000,
-                    "vacancy_min": 260000
-                },
-                "salary_max": {
-                    "score": 15,
-                    "max_score": 15,
-                    "candidate_max": 280000,
-                    "vacancy_max": 300000
-                },
-                "experience": {
-                    "score": 15,
-                    "max_score": 15
-                },
-                "work_format": null
-            },
-            "available_points": 85,
-            "coverage": 85.0,
-            "analysis": {
-                "summary": "Удалённая вакансия фронтенд-разработчика в продуктовой команде ROSSKO на React и TypeScript: развитие адаптивных интерфейсов. Указана полная занятость, опыт 3–6 лет, зарплатная вилка выше минимального ожидания кандидата. Основной стек частично совпадает с профилем, но в требованиях также есть REST, WebSocket и code review.",
-                "strengths": [
-                    "Совпадение по ключевому стеку: React и TypeScript указаны и у кандидата, и в обязательных требованиях вакансии.",
-                    "Удалённый формат работы соответствует профилю кандидата.",
-                    "Опыт 3–6 лет подходит кандидату с опытом около 4 лет.",
-                    "Зарплатная вилка начинается выше минимального ожидания кандидата и в верхней границе превышает его максимальное ожидание.",
-                    "В вакансии есть дополнительные инструменты и практики — Jest, React Testing Library, Playwright, Cypress, performance-оптимизация, code review — что может говорить о зрелости инженерных процессов, но это стоит уточнить на собеседовании."
-                ],
-                "risks": [
-                    "В профиле кандидата не указаны REST, WebSocket и code review, а они входят в обязательные требования вакансии.",
-                    "Optional-навыки вакансии — Jest, React Testing Library, Playwright, Cypress, performance-оптимизация и другие frontend-фреймворки — в профиле кандидата не заявлены.",
-                    "Указана полная занятость; в профиле кандидата формат занятости отдельно не уточнён.",
-                    "Вакансия опубликована 2026-06-26, а собрана 2026-12-03, поэтому её актуальность нужно проверить.",
-                    "Информации о компании, команде и полных условиях работы в описании недостаточно."
-                ],
-                "recommendation": "Вакансия хорошо подходит по основному стеку, опыту, удалённому формату и зарплатным ожиданиям. Стоит откликаться, если кандидат готов подтвердить или подтянуть REST, WebSocket и code review, а также предварительно проверить актуальность вакансии и уточнить условия полной занятости."
-            }
-        },
-        {
-            "vacancy": {
-                "vacancy_id": "61e22e90-a7a9-57c0-b2a9-bedad01b5083",
-                "source": "tbank.ru",
-                "source_id": "637c5c46-2c90-4c0b-aef2-42a4ad2addb3",
-                "url": "https://www.tbank.ru/career/it/vacancy/moscow/frontend-developer-react/637c5c46-2c90-4c0b-aef2-42a4ad2addb3/",
-                "title": "Frontend-разработчик — React",
-                "company": "Т-Банк",
-                "location": "Москва (удалённо/офис)",
-                "salary_min": null,
-                "salary_max": null,
-                "currency": null,
-                "experience": "от 4 лет коммерческой разработки на React",
-                "employment_type": "Полная занятость",
-                "work_format": "удалённо / офис",
-                "required_skills": [
-                    "React",
-                    "JavaScript"
-                ],
-                "optional_skills": [
-                    "TypeScript",
-                    "unit-тесты",
-                    "Node.js",
-                    "CI/CD (GitLab)"
-                ],
-                "description": "Разработка клиентских и внутренних интерфейсов на React для сервисов Т-Банка.",
-                "published_at": null,
-                "collected_at": "2026-12-03T15:32:16.892277Z"
-            },
-            "score": 69.7,
-            "details": {
-                "required_skills": {
-                    "score": 23.33,
-                    "max_score": 40,
-                    "matched": [
-                        "javascript",
-                        "react"
-                    ],
-                    "missing_from_candidate": [],
-                    "missing_from_vacancy": [
-                        "css",
-                        "html",
-                        "redux",
-                        "typescript"
-                    ]
-                },
-                "salary_min": null,
-                "salary_max": null,
-                "experience": {
-                    "score": 15,
-                    "max_score": 15
-                },
-                "work_format": null
-            },
-            "available_points": 55,
-            "coverage": 55.0,
-            "analysis": {
-                "summary": "Т-Банк ищет Frontend-разработчика на React для разработки клиентских и внутренних интерфейсов. Формат — удалённо/офис, полная занятость, требуется от 4 лет коммерческой разработки на React. Основные обязательные навыки: React и JavaScript; дополнительно указаны TypeScript, unit-тесты, Node.js и CI/CD (GitLab). Зарплата и дата публикации не указаны.",
-                "strengths": [
-                    "Вакансия соответствует ключевому стеку кандидата: React и JavaScript входят в обязательные требования.",
-                    "У кандидата есть TypeScript, который в вакансии указан как дополнительный навык.",
-                    "Формат работы включает удалёнку, что совпадает с предпочтением кандидата.",
-                    "Крупная компания — Т-Банк, что может быть преимуществом с точки зрения масштаба задач и стабильности.",
-                    "Опыт кандидата в 4 года соответствует заявленному требованию по длительности коммерческой разработки."
-                ],
-                "risks": [
-                    "Зарплата не указана, поэтому невозможно проверить соответствие ожиданиям кандидата.",
-                    "В вакансии требуется от 4 лет коммерческой разработки именно на React, а в профиле указан общий опыт 4 года без разбивки по React — это нужно уточнить.",
-                    "Указан формат «удалённо / офис», но не уточнено, возможна ли полностью удалённая работа вне Москвы.",
-                    "Описание вакансии очень краткое: нет подробностей о команде, проектах, условиях и процессе отбора.",
-                    "Дата публикации отсутствует, поэтому нельзя оценить актуальность вакансии."
-                ],
-                "recommendation": "Вакансия выглядит релевантной по стеку и формату работы. Стоит рассмотреть отклик, но перед этим желательно уточнить зарплату, возможность полностью удалённой работы вне Москвы и опыт именно коммерческой разработки на React."
-            }
-        },
-        {
-            "vacancy": {
-                "vacancy_id": "637faa26-3597-56bc-96b2-739753432d7b",
-                "source": "jabka.work",
-                "source_id": null,
-                "url": "https://jabka.work/jobs/front-end-team-lead-react-i-typescript-sminex-it-20261201-kj0h",
-                "title": "Front-end Team Lead — React и TypeScript",
-                "company": "Sminex IT",
-                "location": "Россия (Москва)",
-                "salary_min": null,
-                "salary_max": null,
-                "currency": null,
-                "experience": "от 3 лет на аналогичной позиции и опыт руководства командой",
-                "employment_type": "Полная занятость",
-                "work_format": "гибрид / офис",
-                "required_skills": [
-                    "React",
-                    "TypeScript",
-                    "Next.js",
-                    "SSR",
-                    "REST API",
-                    "GraphQL",
-                    "GitLab CI/CD",
-                    "Docker",
-                    "Code Review",
-                    "Claude Code",
-                    "Codex",
-                    "Cursor"
-                ],
-                "optional_skills": [
-                    "Vue",
-                    "высшее техническое образование"
-                ],
-                "description": "Руководство фронтенд-командой и развитие продуктов на React/TypeScript с внедрением ИИ-агентов.",
-                "published_at": "2026-12-01",
-                "collected_at": "2026-12-03T17:37:18.376909Z"
-            },
-            "score": 46.97,
-            "details": {
-                "required_skills": {
-                    "score": 10.83,
-                    "max_score": 40,
-                    "matched": [
-                        "react",
-                        "typescript"
-                    ],
-                    "missing_from_candidate": [
-                        "claude code",
-                        "code review",
-                        "codex",
-                        "cursor",
-                        "docker",
-                        "gitlab ci/cd",
-                        "graphql",
-                        "next.js",
-                        "rest api",
-                        "ssr"
-                    ],
-                    "missing_from_vacancy": [
-                        "css",
-                        "html",
-                        "javascript",
-                        "redux"
-                    ]
-                },
-                "salary_min": null,
-                "salary_max": null,
-                "experience": {
-                    "score": 15,
-                    "max_score": 15
-                },
-                "work_format": null
-            },
-            "available_points": 55,
-            "coverage": 55.0,
-            "analysis": {
-                "summary": "Вакансия Front-end Team Lead в Sminex IT: руководство фронтенд-командой и развитие продуктов на React/TypeScript с внедрением ИИ-агентов. Формат — гибрид/офис, полная занятость, зарплата не указана. Основной стек частично совпадает с профилем кандидата, но роль предполагает руководство командой и более широкий набор технологий.",
-                "strengths": [
-                    "Ключевые технологии React и TypeScript совпадают с профилем кандидата.",
-                    "Опыт кандидата 4 года может покрывать требование «от 3 лет на аналогичной позиции», но руководство командой нужно подтвердить отдельно.",
-                    "Опциональные требования Vue и высшее техническое образование не являются обязательными.",
-                    "Вакансия опубликована недавно относительно даты сбора данных."
-                ],
-                "risks": [
-                    "Формат работы — гибрид/офис, тогда как кандидат ориентирован на удалённую работу.",
-                    "Зарплата не указана, поэтому невозможно сопоставить условия с ожидаемым диапазоном кандидата.",
-                    "В вакансии много обязательных требований, которых нет в профиле кандидата: Next.js, SSR, REST API, GraphQL, GitLab CI/CD, Docker, Code Review и инструменты ИИ.",
-                    "Позиция Team Lead предполагает опыт руководства командой, который явно не отражён в профиле кандидата.",
-                    "Информации о компании и деталях условий в предоставленных данных недостаточно."
-                ],
-                "recommendation": "Откликаться стоит с осторожностью и только если кандидат готов к гибридному/офисному формату и руководящей роли. Перед откликом важно уточнить зарплату, ожидания по управлению командой и готовность работодателя рассматривать кандидата без части заявленных технологий."
-            }
-        },
-        {
-            "vacancy": {
-                "vacancy_id": "85859f82-a082-5cb0-b8c1-13a14bf1d595",
-                "source": "rockethunt.ai",
-                "source_id": "58bb2d20-9c64-4a95-b3f0-37a577bf7fe7",
-                "url": "https://rockethunt.ai/ru/vacancies/58bb2d20-9c64-4a95-b3f0-37a577bf7fe7",
-                "title": "Senior React Developer",
-                "company": "Codex-IT",
-                "location": "Россия",
-                "salary_min": 150000,
-                "salary_max": 170000,
-                "currency": "RUB",
-                "experience": "от 3 лет",
-                "employment_type": "Полная занятость",
-                "work_format": "удалённо",
-                "required_skills": [
-                    "JavaScript",
-                    "TypeScript",
-                    "React",
-                    "Next.js App Router",
-                    "SSR",
-                    "Server Components",
-                    "Client Components",
-                    "REST API",
-                    "state management",
-                    "caching"
-                ],
-                "optional_skills": [
-                    "e-commerce",
-                    "TanStack Query",
-                    "Zustand",
-                    "React Hook Form",
-                    "Zod",
-                    "дизайн-системы",
-                    "Storybook",
-                    "Feature-Sliced Design",
-                    "Core Web Vitals",
-                    "SEO",
-                    "accessibility",
-                    "OpenAPI",
-                    "CI/CD"
-                ],
-                "description": "Разработка и развитие frontend-приложений на React и Next.js с проектированием компонентной архитектуры.",
-                "published_at": null,
-                "collected_at": "2026-12-03T17:37:18.376909Z"
-            },
-            "score": 43.53,
-            "details": {
-                "required_skills": {
-                    "score": 17.0,
-                    "max_score": 40,
-                    "matched": [
-                        "javascript",
-                        "react",
-                        "typescript"
-                    ],
-                    "missing_from_candidate": [
-                        "caching",
-                        "client components",
-                        "next.js app router",
-                        "rest api",
-                        "server components",
-                        "ssr",
-                        "state management"
-                    ],
-                    "missing_from_vacancy": [
-                        "css",
-                        "html",
-                        "redux"
-                    ]
-                },
-                "salary_min": {
-                    "score": 5,
-                    "max_score": 15,
-                    "candidate_min": 200000,
-                    "vacancy_min": 150000
-                },
-                "salary_max": {
-                    "score": 0,
-                    "max_score": 15,
-                    "candidate_max": 280000,
-                    "vacancy_max": 170000
-                },
-                "experience": {
-                    "score": 15,
-                    "max_score": 15
-                },
-                "work_format": null
-            },
-            "available_points": 85,
-            "coverage": 85.0,
-            "analysis": {
-                "summary": "Вакансия Senior React Developer в компании Codex-IT: удалённая полная занятость, разработка и развитие frontend-приложений на React и Next.js с проектированием компонентной архитектуры. Дата публикации не указана.",
-                "strengths": [
-                    "Удалённый формат работы совпадает с ожиданиями кандидата.",
-                    "Требуемый опыт от 3 лет соответствует профилю кандидата с опытом 4 года.",
-                    "Базовый стек JavaScript, TypeScript и React совпадает с ключевыми навыками кандидата.",
-                    "Вакансия предполагает современный стек Next.js, SSR, Server Components, TanStack Query, Zustand, Storybook, CI/CD и другие инструменты, что даёт возможности для профессионального развития.",
-                    "Полная занятость и описание задач на React/Next.js выглядят релевантно направлению frontend-разработки."
-                ],
-                "risks": [
-                    "Зарплатная вилка вакансии ниже минимальных ожиданий кандидата.",
-                    "В обязательных требованиях много навыков, которых нет в профиле кандидата: Next.js App Router, SSR, Server Components, Client Components, REST API, state management, caching.",
-                    "Уровень Senior может предполагать более глубокую экспертизу в архитектуре, производительности и серверном рендеринге, чем указано в профиле.",
-                    "Компания Codex-IT описана минимально, информации о продукте, команде и условиях недостаточно.",
-                    "Дата публикации вакансии отсутствует, поэтому актуальность предложения нельзя подтвердить."
-                ],
-                "recommendation": "Рассматривать вакансию стоит только при готовности к зарплате ниже ожиданий и к быстрому освоению Next.js, SSR и серверных компонентов. Если важны доход и точное соответствие стеку, лучше продолжить поиск более подходящих предложений."
-            }
-        },
-        {
-            "vacancy": {
-                "vacancy_id": "ff886df4-893f-5db7-b87e-0d6bf640e2f0",
-                "source": "aurora-career.ru",
-                "source_id": "2983",
-                "url": "https://aurora-career.ru/vacancy/junior-frontend-razrabotchik-react-udalyonno-tekhnologichesk-2983",
-                "title": "Junior Frontend-разработчик (React)",
-                "company": "Технологическая компания (облачная инфраструктура для AI-агентов)",
-                "location": "Удалённо",
-                "salary_min": 120000,
-                "salary_max": 120000,
-                "currency": "RUB",
-                "experience": "коммерческий опыт не требуется",
-                "employment_type": "Полная занятость (договор 12 мес.)",
-                "work_format": "удалённо",
-                "required_skills": [
-                    "HTML",
                     "CSS",
-                    "JavaScript",
-                    "React",
-                    "REST API",
+                    "Node.js",
                     "Git"
                 ],
                 "optional_skills": [
-                    "TypeScript",
-                    "Next.js",
-                    "Cursor",
-                    "Claude Code",
-                    "GitHub Copilot"
+                    "Electron",
+                    "unit-тесты",
+                    "e2e-тесты",
+                    "CI/CD"
                 ],
-                "description": "Создание интерфейсов на React для платформы управления запусками AI-агентов.",
-                "published_at": "2026-11-18",
-                "collected_at": "2026-12-03T17:25:35.491345Z"
+                "description": "Разработка клиентских компонентов и админок для игровой платформы на Angular.",
+                "published_at": "2026-10-26",
+                "collected_at": "2026-12-07T05:33:58.930603Z"
             },
-            "score": 38.1,
+            "score": 52.38,
             "details": {
                 "required_skills": {
-                    "score": 26.67,
+                    "score": 6.67,
                     "max_score": 40,
                     "matched": [
-                        "css",
-                        "html",
-                        "javascript",
-                        "react"
+                        "git"
                     ],
                     "missing_from_candidate": [
-                        "git",
-                        "rest api"
+                        "angular",
+                        "css",
+                        "javascript",
+                        "node.js",
+                        "typescript"
                     ],
                     "missing_from_vacancy": [
-                        "redux",
-                        "typescript"
+                        "django",
+                        "fastapi",
+                        "postgresql",
+                        "python",
+                        "sql"
                     ]
                 },
-                "salary_min": {
-                    "score": 0,
-                    "max_score": 15,
-                    "candidate_min": 200000,
-                    "vacancy_min": 120000
+                "salary_min": null,
+                "salary_max": null,
+                "experience": {
+                    "score": 15,
+                    "max_score": 15
                 },
-                "salary_max": {
-                    "score": 0,
+                "work_format": {
+                    "score": 15,
                     "max_score": 15,
-                    "candidate_max": 280000,
-                    "vacancy_max": 120000
-                },
-                "experience": null,
-                "work_format": null
+                    "candidate_preference": "remote",
+                    "vacancy_format": "удалённо"
+                }
             },
             "available_points": 70,
             "coverage": 70.0,
             "analysis": {
-                "summary": "Удалённая вакансия Junior Frontend-разработчика (React) в компании, создающей облачную инфраструктуру для AI-агентов. Задачи — интерфейсы платформы управления запусками AI-агентов; стек: HTML, CSS, JavaScript, React, REST API, Git. Оформление — полная занятость по договору на 12 мес., зарплата 120 000 RUB.",
+                "summary": "Вакансия фронтенд-разработчика в игровой компании 101XP (Москва). Работа над клиентскими компонентами и админками игровой платформы на Angular. Удалённый формат, полная занятость, требуется опыт 1–3 года. Ключевой стек: JavaScript, TypeScript, Angular, CSS, Node.js, Git. Зарплата не указана.",
                 "strengths": [
-                    "Удалённый формат совпадает с ожиданиями кандидата",
-                    "Основной стек React/JavaScript/HTML/CSS частично совпадает с профилем",
-                    "В вакансии есть опциональные TypeScript, Next.js и AI-инструменты для разработки",
-                    "Компания работает в перспективной нише облачной инфраструктуры для AI-агентов"
+                    "Удалённый формат работы полностью совпадает с предпочтением кандидата",
+                    "Требуемый опыт (1–3 года) соответствует опыту кандидата (2 года)",
+                    "Локация совпадает — Москва",
+                    "Полная занятость — стабильный формат трудоустройства",
+                    "Компания 101XP — известный разработчик игр, что может быть интересным опытом в геймдев-индустрии",
+                    "Наличие Git в стеке — единственное совпадение по обязательным навыкам"
                 ],
                 "risks": [
-                    "Зарплата ниже минимального ожидания кандидата",
-                    "Уровень Junior и отсутствие требования коммерческого опыта могут не соответствовать 4-летнему опыту",
-                    "В профиле кандидата не указаны Git и REST API как обязательные навыки",
-                    "Договор ограничен 12 месяцами; условия продления и соцпакет не описаны",
-                    "Нет информации о команде, нагрузке, бенефитах и причинах открытия позиции"
+                    "Критическое несоответствие стека: вакансия требует JavaScript, TypeScript, Angular, CSS, Node.js, а профиль кандидата — это Python-бэкенд (Django, FastAPI, PostgreSQL, SQL)",
+                    "Ни один из основных навыков кандидата не востребован в этой вакансии",
+                    "Зарплата не указана — невозможно оценить соответствие минимальным ожиданиям кандидата (150 000 RUB)",
+                    "Дополнительные навыки вакансии (Electron, unit-тесты, e2e-тесты, CI/CD) также отсутствуют в профиле кандидата",
+                    "Вакансия опубликована более месяца назад — есть вероятность, что позиция уже закрыта"
                 ],
-                "recommendation": "Рассматривать как низкоприоритетную: вакансия подходит по формату и частично по стеку, но уровень Junior и зарплата ниже ожиданий. Имеет смысл откликаться только при интересе к AI-инфраструктуре и готовности к более низкой компенсации."
-            }
+                "recommendation": "Вакансия не рекомендуется к отклику: несмотря на совпадение по формату работы, опыту и локации, стек вакансии (JavaScript/TypeScript/Angular) практически не пересекается с навыками кандидата (Python-бэкенд). Отклик имеет смысл только при наличии реального опыта с фронтенд-стеком, не указанного в профиле. Также следует учитывать, что зарплата не раскрыта, а вакансия опубликована более месяца назад."
+            },
+            "unverified": [
+                "salary_min"
+            ]
         },
         {
             "vacancy": {
-                "vacancy_id": "4be9a754-fe45-5402-bb2d-7c81c00ee0d8",
+                "vacancy_id": "b8c84ed2-2022-5533-8a44-c5fbac362a46",
                 "source": "hh.ru",
-                "source_id": "140128479",
-                "url": "https://hh.ru/vacancy/140128479",
-                "title": "Frontend Developer (React) | iGaming",
-                "company": "GloryTech",
-                "location": "Москва (удалённо)",
+                "source_id": "139646292",
+                "url": "https://hh.ru/vacancy/139646292",
+                "title": "Middle+/Senior Frontend Developer (Vue)",
+                "company": "Napoleon IT",
+                "location": "Москва",
                 "salary_min": null,
-                "salary_max": 4000,
-                "currency": "USD",
-                "experience": "более 6 лет (коммерческий опыт от 8 лет)",
+                "salary_max": null,
+                "currency": null,
+                "experience": "3–6 лет",
                 "employment_type": "Полная занятость",
                 "work_format": "удалённо",
                 "required_skills": [
-                    "React",
+                    "Vue 3",
                     "TypeScript",
-                    "TanStack Query",
-                    "Zustand",
-                    "Redux Toolkit",
-                    "Feature-Sliced Design",
-                    "React Hook Form",
-                    "Zod",
-                    "WebSocket",
-                    "Socket.IO",
-                    "SCSS",
-                    "Vitest",
-                    "Testing Library"
+                    "Vite",
+                    "Pinia",
+                    "Vue Router",
+                    "Tailwind CSS",
+                    "Git",
+                    "Docker"
                 ],
                 "optional_skills": [
-                    "микрофронтенды",
-                    "Module Federation",
-                    "PWA",
-                    "Service Worker",
-                    "Sentry",
-                    "Docker",
-                    "nginx",
-                    "Kubernetes",
-                    "Claude Code",
-                    "Cursor"
+                    "Chart.js",
+                    "E2E тестирование",
+                    "UX/UI дизайн"
                 ],
-                "description": "Разработка и развитие frontend-функционала iGaming-продуктов на React и TypeScript с упором на архитектуру и производительность.",
-                "published_at": "2026-12-03",
-                "collected_at": "2026-12-03T15:32:16.892277Z"
+                "description": "Разработка интерфейсов системы автозаказа для крупного ритейлера на Vue 3 и TypeScript.",
+                "published_at": "2026-11-19",
+                "collected_at": "2026-12-07T05:33:58.930603Z"
             },
-            "score": 19.35,
+            "score": 30.06,
             "details": {
                 "required_skills": {
-                    "score": 10.64,
+                    "score": 6.04,
                     "max_score": 40,
                     "matched": [
-                        "react",
-                        "typescript"
+                        "git"
                     ],
                     "missing_from_candidate": [
-                        "feature-sliced design",
-                        "react hook form",
-                        "redux toolkit",
-                        "scss",
-                        "socket.io",
-                        "tanstack query",
-                        "testing library",
-                        "vitest",
-                        "websocket",
-                        "zod",
-                        "zustand"
+                        "docker",
+                        "pinia",
+                        "tailwind css",
+                        "typescript",
+                        "vite",
+                        "vue 3",
+                        "vue router"
                     ],
                     "missing_from_vacancy": [
-                        "css",
-                        "html",
-                        "javascript",
-                        "redux"
+                        "django",
+                        "fastapi",
+                        "postgresql",
+                        "python",
+                        "sql"
                     ]
                 },
                 "salary_min": null,
@@ -756,203 +160,217 @@
                     "score": 0,
                     "max_score": 15
                 },
-                "work_format": null
+                "work_format": {
+                    "score": 15,
+                    "max_score": 15,
+                    "candidate_preference": "remote",
+                    "vacancy_format": "удалённо"
+                }
             },
-            "available_points": 55,
-            "coverage": 55.0,
+            "available_points": 70,
+            "coverage": 70.0,
             "analysis": {
-                "summary": "Удалённая вакансия Frontend Developer (React) в iGaming-компании GloryTech: развитие frontend-функционала на React и TypeScript с акцентом на архитектуру и производительность. Полная занятость, указана только верхняя граница оплаты 4000 USD без уточнения периода.",
+                "summary": "Вакансия Middle+/Senior Frontend-разработчика (Vue) в компании Napoleon IT с полной занятостью и удалённым форматом работы. Проект — разработка интерфейсов системы автозаказа для крупного ритейлера на Vue 3 и TypeScript. Зарплата не указана. Вакансия опубликована 19.11.2026.",
                 "strengths": [
-                    "Формат работы удалённый, что совпадает с ожиданиями кандидата.",
-                    "Базовый стек частично совпадает: требуются React и TypeScript, которые есть в профиле кандидата.",
-                    "Современный технологический стек: TanStack Query, Zustand, Redux Toolkit, Feature-Sliced Design, тестирование, WebSocket — потенциально полезно для профессионального роста.",
-                    "Указана полная занятость и продуктовая разработка в iGaming-домене."
+                    "Удалённый формат работы полностью совпадает с предпочтением кандидата",
+                    "Локация совпадает — Москва",
+                    "Полная занятость — стабильный формат трудоустройства",
+                    "Интересный проект для крупного ритейлера, что может быть хорошим опытом",
+                    "Название вакансии соответствует поисковому запросу кандидата («Frontend-разработчик»)",
+                    "Git — единственный совпадающий обязательный навык"
                 ],
                 "risks": [
-                    "Требуемый опыт существенно выше профиля кандидата: более 6 лет, в описании указан коммерческий опыт от 8 лет.",
-                    "Многие обязательные технологии не подтверждены в профиле: Feature-Sliced Design, TanStack Query, Zustand, Redux Toolkit, React Hook Form, Zod, WebSocket, Socket.IO, SCSS, Vitest, Testing Library.",
-                    "Зарплата указана только сверху, в USD и без уточнения периода; прямое сравнение с ожиданиями кандидата в RUB невозможно.",
-                    "Опциональные требования обширны: микрофронтенды, Module Federation, PWA, Service Worker, Sentry, Docker, nginx, Kubernetes, AI-инструменты — это может означать широкий круг задач и высокие ожидания.",
-                    "О компании GloryTech и условиях оформления/графика данных в вакансии мало.",
-                    "Дата публикации 2026-12-03 выглядит будущей относительно текущей даты и требует проверки актуальности вакансии."
+                    "Критическое несоответствие стека: профиль кандидата — это Python-бэкенд (Django, FastAPI, PostgreSQL, SQL), а вакансия требует фронтенд-стек (Vue 3, TypeScript, Vite, Pinia, Vue Router, Tailwind CSS, Docker), которым кандидат по профилю не владеет",
+                    "Несоответствие по опыту: у кандидата 2 года, вакансия рассчитана на уровень Middle+/Senior с опытом 3–6 лет",
+                    "Зарплата не указана — невозможно оценить соответствие минимальным ожиданиям кандидата (150 000 RUB)",
+                    "Ни один из опциональных навыков вакансии (Chart.js, E2E тестирование, UX/UI дизайн) не представлен в профиле кандидата",
+                    "Есть противоречие в самом профиле кандидата: навыки указаны бэкендовые, а поисковый запрос — «Frontend-разработчик», что требует уточнения реальных компетенций"
                 ],
-                "recommendation": "Рассматривать вакансию с осторожностью: она подходит по удалённому формату и частично по стеку React/TypeScript, но требует заметно большего опыта и многих отсутствующих технологий. Перед откликом стоит уточнить актуальность вакансии, период и валюту оплаты, реальные требования к опыту и глубину ожиданий по перечисленному стеку."
-            }
+                "recommendation": "Вакансия слабо подходит кандидату, несмотря на совпадение формата работы и локации. Основной стек вакансии практически полностью не пересекается с навыками кандидата, а требуемый опыт выше имеющегося. Если кандидат действительно планирует переход во фронтенд-разработку (на что указывает поисковый запрос), эта вакансия всё равно преждевременна — сначала потребуется освоить Vue 3, TypeScript и сопутствующие инструменты. Рекомендуется пропустить или откликаться только при наличии реального фронтенд-опыта, не отражённого в профиле."
+            },
+            "unverified": [
+                "salary_min"
+            ]
         },
         {
             "vacancy": {
-                "vacancy_id": "e2cea999-3e93-5283-91b0-99d852f1dae0",
-                "source": "hirify.me",
-                "source_id": "1534500",
-                "url": "https://hirify.me/jobs/1534500-frontend-razrabotcik-reactangular",
-                "title": "Frontend-разработчик (React/Angular)",
-                "company": "Альфа-Деньги",
-                "location": "Москва (удалённо/гибрид)",
+                "vacancy_id": "c2f94bc3-fe09-5f33-95ca-a7f6372e75ef",
+                "source": "hh.ru",
+                "source_id": "139706534",
+                "url": "https://hh.ru/vacancy/139706534",
+                "title": "Frontend-разработчик (React/TypeScript)",
+                "company": "SkillStaff",
+                "location": "Москва",
                 "salary_min": null,
-                "salary_max": null,
-                "currency": null,
-                "experience": "Senior",
+                "salary_max": 168000,
+                "currency": "RUB",
+                "experience": "3–6 лет",
                 "employment_type": "Полная занятость",
-                "work_format": "удалённо / гибрид",
+                "work_format": "удалённо",
                 "required_skills": [
-                    "TypeScript",
                     "React",
-                    "Angular",
-                    "Redux",
-                    "Zustand",
-                    "RxJS",
-                    "NgRx",
-                    "Jest",
-                    "Vitest",
-                    "Testing Library",
-                    "Playwright",
-                    "Cypress",
-                    "LLM API"
+                    "TypeScript",
+                    "JavaScript",
+                    "webpack",
+                    "rsbuild"
                 ],
                 "optional_skills": [
-                    "LLM API",
-                    "Cursor",
-                    "Claude",
-                    "Feature-Sliced Design"
+                    "Module Federation",
+                    "UI-библиотеки",
+                    "дизайн-системы"
                 ],
-                "description": "Разработка клиентской части высоконагруженных финтех-сервисов на React и Angular с интеграцией ИИ-ассистентов.",
-                "published_at": null,
-                "collected_at": "2026-12-03T17:25:35.491345Z"
+                "description": "Разработка интерфейсов на React с TypeScript для финтех-проекта с удалённым форматом работы.",
+                "published_at": "2026-11-20",
+                "collected_at": "2026-12-07T05:33:58.930603Z"
             },
-            "score": 39.9,
+            "score": 21.43,
             "details": {
                 "required_skills": {
-                    "score": 15.96,
+                    "score": 0.0,
                     "max_score": 40,
-                    "matched": [
-                        "react",
-                        "redux",
-                        "typescript"
-                    ],
+                    "matched": [],
                     "missing_from_candidate": [
-                        "angular",
-                        "cypress",
-                        "jest",
-                        "llm api",
-                        "ngrx",
-                        "playwright",
-                        "rxjs",
-                        "testing library",
-                        "vitest",
-                        "zustand"
+                        "javascript",
+                        "react",
+                        "rsbuild",
+                        "typescript",
+                        "webpack"
                     ],
                     "missing_from_vacancy": [
-                        "css",
-                        "html",
-                        "javascript"
+                        "django",
+                        "fastapi",
+                        "git",
+                        "postgresql",
+                        "python",
+                        "sql"
                     ]
                 },
                 "salary_min": null,
                 "salary_max": null,
-                "experience": null,
-                "work_format": null
+                "experience": {
+                    "score": 0,
+                    "max_score": 15
+                },
+                "work_format": {
+                    "score": 15,
+                    "max_score": 15,
+                    "candidate_preference": "remote",
+                    "vacancy_format": "удалённо"
+                }
             },
-            "available_points": 40,
-            "coverage": 40.0,
+            "available_points": 70,
+            "coverage": 70.0,
             "analysis": {
-                "summary": "Вакансия Frontend-разработчика (React/Angular) в Альфа-Деньги: разработка клиентской части высоконагруженных финтех-сервисов с интеграцией ИИ-ассистентов. Формат — удалённо/гибрид, занятость полная, уровень Senior.",
+                "summary": "Вакансия фронтенд-разработчика в компании SkillStaff для финтех-проекта. Стек: React, TypeScript, JavaScript, webpack, rsbuild. Удалённый формат работы, полная занятость, зарплата до 168 000 RUB (нижняя граница не указана). Требуется опыт 3–6 лет. Вакансия опубликована 20.11.2026 на hh.ru.",
                 "strengths": [
-                    "Профильные для кандидата технологии React, Redux и TypeScript входят в стек вакансии.",
-                    "Работа с высоконагруженными финтех-сервисами и интеграцией ИИ-ассистентов может быть интересна с точки зрения домена и задач.",
-                    "Указан современный стек тестирования и state-management: Jest, Vitest, Testing Library, Playwright, Cypress, Zustand, RxJS, NgRx.",
-                    "Есть дополнительные технологии, которые могут усилить профиль: LLM API, Cursor, Claude, Feature-Sliced Design.",
-                    "Формат удалённо/гибрид и полная занятость подходят кандидату по занятости, но гибрид требует уточнения."
+                    "Полное совпадение формата работы: вакансия удалённая, как и предпочитает кандидат",
+                    "Локация совпадает с указанной у кандидата (Москва)",
+                    "Верхняя граница зарплаты (168 000 RUB) превышает минимальные ожидания кандидата (150 000 RUB)",
+                    "Полная занятость — стабильный формат трудоустройства"
                 ],
                 "risks": [
-                    "В вакансии требуется Angular, NgRx и RxJS, которых нет в профиле кандидата.",
-                    "Значительная часть требуемого стека тестирования и state-management отсутствует в профиле: Jest, Vitest, Testing Library, Playwright, Cypress, Zustand.",
-                    "Указан уровень Senior, при этом в профиле кандидата опыт — 4 года; соответствие уровню нужно оценивать отдельно.",
-                    "Зарплата не указана, поэтому невозможно сопоставить условия с ожиданиями кандидата.",
-                    "Формат указан как удалённо/гибрид, а у кандидата — удалённая работа; необходимо уточнить обязательность гибрида и локацию.",
-                    "Дата публикации вакансии отсутствует, поэтому актуальность объявления не подтверждена."
+                    "Полное несовпадение ключевых навыков: вакансия требует фронтенд-стек (React, TypeScript, JavaScript, webpack, rsbuild), тогда как профиль кандидата — бэкенд (Python, Django, FastAPI, PostgreSQL, SQL)",
+                    "Опыт кандидата (2 года) ниже требуемого вакансией (3–6 лет)",
+                    "Нижняя граница зарплаты не указана — реальный уровень оплаты может оказаться ниже ожиданий кандидата",
+                    "Дополнительные навыки вакансии (Module Federation, UI-библиотеки, дизайн-системы) также отсутствуют в профиле кандидата",
+                    "Несоответствие поискового запроса профиля ('Frontend-разработчик') фактическим навыкам кандидата — возможно, стоит уточнить направление поиска"
                 ],
-                "recommendation": "Вакансия частично соответствует профилю за счёт React, Redux и TypeScript, но требует заметного расширения стека в сторону Angular, RxJS, NgRx и инструментов тестирования. Имеет смысл откликаться, если кандидат готов работать с Angular и тестовой инфраструктурой, предварительно уточнив зарплату, актуальность вакансии и условия гибридного формата."
-            }
+                "recommendation": "Вакансия не рекомендуется к отклику: несмотря на совпадение формата работы, локации и потенциально подходящую зарплату, наблюдается полное несовпадение технологического стека (фронтенд против бэкенд-навыков кандидата) и недостаток опыта. Отклик имеет смысл только при планах кандидата на смену специализации с фронтенд-подготовкой. Также рекомендуется пересмотреть поисковый запрос, так как он не соответствует навыкам в профиле."
+            },
+            "unverified": [
+                "salary_min"
+            ]
         },
         {
             "vacancy": {
-                "vacancy_id": "43aeebfc-1cc7-5e28-9bcb-45eebd7afcd4",
-                "source": "rabota.sber.ru",
-                "source_id": "4587817",
-                "url": "https://rabota.sber.ru/search/frontend-razrabotchik-react-typescript-4587817/",
-                "title": "Frontend-разработчик (React / TypeScript)",
-                "company": "ПАО Сбербанк",
+                "vacancy_id": "2ceb8e89-10d5-53f3-a9de-df89974cc866",
+                "source": "hh.ru",
+                "source_id": "140149232",
+                "url": "https://hh.ru/vacancy/140149232",
+                "title": "Frontend разработчик",
+                "company": "ВТБ Факторинг",
                 "location": "Москва",
                 "salary_min": null,
                 "salary_max": null,
                 "currency": null,
-                "experience": null,
+                "experience": "3–6 лет",
                 "employment_type": "Полная занятость",
-                "work_format": "гибрид",
+                "work_format": "удалённо",
                 "required_skills": [
-                    "React",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
                     "TypeScript",
-                    "Redux Toolkit",
-                    "RTK Query",
-                    "Webpack",
-                    "webpack-module-federation"
+                    "Angular"
                 ],
                 "optional_skills": [
-                    "библиотеки UI-компонентов",
-                    "генеративные AI-модели",
-                    "адаптивные интерфейсы",
-                    "оптимизация производительности"
+                    "Keycloak",
+                    "CI/CD",
+                    "Azure DevOps",
+                    "Docker"
                 ],
-                "description": "Разработка интерфейсов рабочего места руководителя на React + TypeScript с микрофронтендной архитектурой.",
-                "published_at": "2026-11-30",
-                "collected_at": "2026-12-03T15:32:16.892277Z"
+                "description": "Разработка новых фич и поддержка ui-kit в кабинете пользователя Факторинг Онлайн на Angular.",
+                "published_at": "2026-12-04",
+                "collected_at": "2026-12-07T05:33:58.930603Z"
             },
-            "score": 33.33,
+            "score": 21.43,
             "details": {
                 "required_skills": {
-                    "score": 13.33,
+                    "score": 0.0,
                     "max_score": 40,
-                    "matched": [
-                        "react",
-                        "typescript"
-                    ],
+                    "matched": [],
                     "missing_from_candidate": [
-                        "redux toolkit",
-                        "rtk query",
-                        "webpack",
-                        "webpack-module-federation"
-                    ],
-                    "missing_from_vacancy": [
+                        "angular",
                         "css",
                         "html",
                         "javascript",
-                        "redux"
+                        "typescript"
+                    ],
+                    "missing_from_vacancy": [
+                        "django",
+                        "fastapi",
+                        "git",
+                        "postgresql",
+                        "python",
+                        "sql"
                     ]
                 },
                 "salary_min": null,
                 "salary_max": null,
-                "experience": null,
-                "work_format": null
+                "experience": {
+                    "score": 0,
+                    "max_score": 15
+                },
+                "work_format": {
+                    "score": 15,
+                    "max_score": 15,
+                    "candidate_preference": "remote",
+                    "vacancy_format": "удалённо"
+                }
             },
-            "available_points": 40,
-            "coverage": 40.0,
+            "available_points": 70,
+            "coverage": 70.0,
             "analysis": {
-                "summary": "Вакансия Frontend-разработчика (React / TypeScript) в ПАО Сбербанк: разработка интерфейсов рабочего места руководителя на React + TypeScript с микрофронтендной архитектурой. Формат — гибрид, локация Москва, полная занятость.",
+                "summary": "Вакансия фронтенд-разработчика в компании ВТБ Факторинг (Москва, удалённый формат, полная занятость). Работа связана с разработкой новых фич и поддержкой ui-kit в кабинете пользователя «Факторинг Онлайн» на Angular. Требуемый опыт — 3–6 лет. Зарплата не указана. Вакансия опубликована недавно (04.12.2026).",
                 "strengths": [
-                    "Крупная компания — ПАО Сбербанк.",
-                    "Ключевые технологии React и TypeScript совпадают с профилем кандидата.",
-                    "Стек включает современные инструменты: Redux Toolkit, RTK Query, Webpack и webpack-module-federation — возможен опыт в микрофронтендах.",
-                    "Указана полная занятость и разработка интерфейсов для рабочего места руководителя."
+                    "Удалённый формат работы полностью совпадает с предпочтением кандидата",
+                    "Локация совпадает — Москва",
+                    "Полная занятость — стабильный формат трудоустройства",
+                    "Работа в крупной финансовой компании (группа ВТБ) — потенциально стабильный работодатель",
+                    "Свежая вакансия — высокая вероятность актуальности предложения"
                 ],
                 "risks": [
-                    "Формат работы — гибрид в Москве, тогда как кандидат ищет удалённую работу; условия посещения офиса не раскрыты.",
-                    "Не указаны зарплата, валюта и требуемый опыт — нельзя сопоставить условия с ожиданиями кандидата.",
-                    "В обязательных требованиях есть Redux Toolkit, RTK Query, Webpack и webpack-module-federation, которых нет в профиле кандидата.",
-                    "Дополнительно могут потребоваться UI-библиотеки, адаптивные интерфейсы, оптимизация производительности и генеративные AI-модели — это не подтверждено профилем.",
-                    "Дата публикации указана как 2026-11-30 и выглядит нестандартно — стоит уточнить актуальность вакансии."
+                    "Полное несоответствие стека: вакансия требует HTML, CSS, JavaScript, TypeScript, Angular, тогда как профиль кандидата — это бэкенд-стек (Python, Django, FastAPI, PostgreSQL, SQL, Git)",
+                    "Требуемый опыт 3–6 лет превышает опыт кандидата (2 года)",
+                    "Зарплата не указана — невозможно оценить соответствие минимальным ожиданиям кандидата (150 000 RUB)",
+                    "Дополнительные навыки вакансии (Keycloak, CI/CD, Azure DevOps, Docker) также отсутствуют в профиле кандидата",
+                    "Вакансия ориентирована на Angular-специалиста — без подтверждённого опыта с этим фреймворком отклик малоперспективен"
                 ],
-                "recommendation": "Откликаться стоит, если кандидат готов рассмотреть гибрид в Москве и оперативно закрыть пробелы по Redux Toolkit, RTK Query и Webpack. Перед откликом желательно уточнить зарплату, требуемый опыт, условия гибрида и актуальность вакансии. Если удалённый формат критичен, вакансия подходит меньше."
-            }
+                "recommendation": "Вакансия не рекомендуется к отклику: несмотря на совпадение формата работы и локации, наблюдается полное несоответствие технологического стека — позиция рассчитана на фронтенд-разработчика с опытом Angular, а профиль кандидата соответствует бэкенд-разработчику на Python. Также есть разрыв по требуемому опыту и неясность по зарплате. Отклик имеет смысл только при наличии у кандидата непродекларированного фронтенд-опыта с Angular."
+            },
+            "unverified": [
+                "salary_min"
+            ]
         }
     ]
 }

@@ -1185,5 +1185,436 @@
                 "new": "удалённо / офис"
             }
         }
+    },
+    {
+        "vacancy_id": "b6d8cdf1-4a4f-58ff-920c-40f12707cd97",
+        "changed_at": "2026-12-06T13:57:12.273122+00:00",
+        "changes": {
+            "work_format": {
+                "old": "Удалённо",
+                "new": "удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "Django",
+                    "FastAPI",
+                    "Flask",
+                    "PostgreSQL",
+                    "MySQL",
+                    "SQL",
+                    "REST API",
+                    "OpenAPI/Swagger",
+                    "Git",
+                    "Docker",
+                    "asyncio",
+                    "JWT",
+                    "OAuth2"
+                ],
+                "new": [
+                    "Python",
+                    "Django",
+                    "FastAPI",
+                    "Flask",
+                    "REST API",
+                    "PostgreSQL",
+                    "SQL",
+                    "Git",
+                    "Docker",
+                    "asyncio"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "Kafka",
+                    "RabbitMQ",
+                    "Redis",
+                    "Memcached",
+                    "CI/CD",
+                    "GitLab CI",
+                    "GitHub Actions",
+                    "Jenkins",
+                    "микросервисы",
+                    "Debezium",
+                    "Prometheus",
+                    "Grafana",
+                    "Sentry",
+                    "английский язык"
+                ],
+                "new": [
+                    "Kafka",
+                    "RabbitMQ",
+                    "Redis",
+                    "CI/CD",
+                    "микросервисы",
+                    "Debezium",
+                    "Prometheus",
+                    "Grafana",
+                    "Sentry"
+                ]
+            },
+            "description": {
+                "old": "Международная продуктовая команда ищет Python Backend Developer для разработки и поддержки backend-сервисов на Python с REST API/gRPC и очередями сообщений.",
+                "new": "Разработка и поддержка backend-сервисов на Python (REST API/gRPC) с работой с базами данных и очередями сообщений."
+            }
+        }
+    },
+    {
+        "vacancy_id": "d865571c-8c2c-5866-9234-a17600e045dc",
+        "changed_at": "2026-12-06T13:57:12.278590+00:00",
+        "changes": {
+            "work_format": {
+                "old": "Удалённо",
+                "new": "удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "FastAPI",
+                    "Django",
+                    "aiohttp",
+                    "PostgreSQL",
+                    "SQL",
+                    "Git",
+                    "Docker",
+                    "asyncio"
+                ],
+                "new": [
+                    "Python",
+                    "PostgreSQL",
+                    "FastAPI",
+                    "Docker",
+                    "Git",
+                    "SQL",
+                    "asyncio"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "Telegram Bot API",
+                    "aiogram",
+                    "Redis",
+                    "RabbitMQ",
+                    "Kafka",
+                    "LLM API",
+                    "CI/CD",
+                    "Linux"
+                ],
+                "new": [
+                    "Telegram Bot API (aiogram)",
+                    "Redis",
+                    "RabbitMQ",
+                    "Kafka",
+                    "LLM API",
+                    "CI/CD",
+                    "Linux"
+                ]
+            },
+            "description": {
+                "old": "Небольшая продуктовая команда ищет Middle Python-разработчика для развития backend-сервисов сервиса учёта инвестиционного портфеля.",
+                "new": "Разработка и развитие backend-сервисов на Python для сервиса учёта инвестиционного портфеля частных инвесторов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "9992d803-04bf-5ca8-a08a-50b79e02b9de",
+        "changed_at": "2026-12-06T13:57:12.282395+00:00",
+        "changes": {
+            "work_format": {
+                "old": "Удалённо",
+                "new": "удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "Claude Code",
+                    "Codex",
+                    "AI-агенты",
+                    "backend-разработка",
+                    "автоматизации",
+                    "парсеры",
+                    "API"
+                ],
+                "new": [
+                    "Python",
+                    "Claude Code",
+                    "Codex",
+                    "AI-агенты",
+                    "REST API"
+                ]
+            },
+            "description": {
+                "old": "Компания ищет Python-разработчика для развития системы автоматического производства документальных фильмов с активным использованием Claude Code и других ИИ-агентов.",
+                "new": "Развитие системы автоматического производства документальных фильмов с активным использованием Claude Code и других ИИ-агентов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "d865571c-8c2c-5866-9234-a17600e045dc",
+        "changed_at": "2026-12-06T13:59:03.072493+00:00",
+        "changes": {
+            "employment_type": {
+                "old": "Полная занятость",
+                "new": "Полная занятость (договор ГПХ с самозанятым)"
+            },
+            "work_format": {
+                "old": "удалённо",
+                "new": "Удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "PostgreSQL",
+                    "FastAPI",
+                    "Docker",
+                    "Git",
+                    "SQL",
+                    "asyncio"
+                ],
+                "new": [
+                    "Python",
+                    "FastAPI",
+                    "Django",
+                    "aiohttp",
+                    "PostgreSQL",
+                    "SQL",
+                    "Git",
+                    "Docker",
+                    "asyncio"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие backend-сервисов на Python для сервиса учёта инвестиционного портфеля частных инвесторов.",
+                "new": "Разработка и развитие backend-сервисов на Python для сервиса учёта инвестиционных портфелей."
+            }
+        }
+    },
+    {
+        "vacancy_id": "b6d8cdf1-4a4f-58ff-920c-40f12707cd97",
+        "changed_at": "2026-12-06T13:59:03.077863+00:00",
+        "changes": {
+            "employment_type": {
+                "old": "Полная занятость",
+                "new": "Полная занятость (договор ГПХ с ИП)"
+            },
+            "work_format": {
+                "old": "удалённо",
+                "new": "Удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "Django",
+                    "FastAPI",
+                    "Flask",
+                    "REST API",
+                    "PostgreSQL",
+                    "SQL",
+                    "Git",
+                    "Docker",
+                    "asyncio"
+                ],
+                "new": [
+                    "Python",
+                    "Django",
+                    "FastAPI",
+                    "Flask",
+                    "PostgreSQL",
+                    "REST API",
+                    "OpenAPI/Swagger",
+                    "Git",
+                    "Docker",
+                    "asyncio"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "Kafka",
+                    "RabbitMQ",
+                    "Redis",
+                    "CI/CD",
+                    "микросервисы",
+                    "Debezium",
+                    "Prometheus",
+                    "Grafana",
+                    "Sentry"
+                ],
+                "new": [
+                    "Kafka",
+                    "RabbitMQ",
+                    "CI/CD",
+                    "Redis",
+                    "Memcached",
+                    "Микросервисная архитектура",
+                    "Debezium",
+                    "Prometheus",
+                    "Grafana",
+                    "Sentry"
+                ]
+            },
+            "description": {
+                "old": "Разработка и поддержка backend-сервисов на Python (REST API/gRPC) с работой с базами данных и очередями сообщений.",
+                "new": "Разработка и поддержка backend-сервисов на Python (REST API/gRPC) с оптимизацией баз данных и работой с очередями сообщений."
+            }
+        }
+    },
+    {
+        "vacancy_id": "d865571c-8c2c-5866-9234-a17600e045dc",
+        "changed_at": "2026-12-07T05:20:20.047940+00:00",
+        "changes": {
+            "employment_type": {
+                "old": "Полная занятость (договор ГПХ с самозанятым)",
+                "new": "Полная занятость"
+            },
+            "work_format": {
+                "old": "Удалённо",
+                "new": "удалённо"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "FastAPI",
+                    "Django",
+                    "aiohttp",
+                    "PostgreSQL",
+                    "SQL",
+                    "Git",
+                    "Docker",
+                    "asyncio"
+                ],
+                "new": [
+                    "Python",
+                    "FastAPI",
+                    "PostgreSQL",
+                    "Docker",
+                    "Git"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие backend-сервисов на Python для сервиса учёта инвестиционных портфелей.",
+                "new": "Разработка и развитие backend-сервисов на Python для сервиса учёта инвестиционных портфелей частных инвесторов."
+            }
+        }
+    },
+    {
+        "vacancy_id": "28347bcb-1406-5377-802a-f72458a9b35a",
+        "changed_at": "2026-12-07T05:23:51.370826+00:00",
+        "changes": {
+            "required_skills": {
+                "old": [
+                    "Python 3.12+",
+                    "asyncio",
+                    "FastAPI",
+                    "Django",
+                    "Flask",
+                    "SQL",
+                    "PostgreSQL",
+                    "MySQL",
+                    "Redis",
+                    "RabbitMQ",
+                    "Kafka",
+                    "Git",
+                    "Docker",
+                    "Celery",
+                    "Socket.IO"
+                ],
+                "new": [
+                    "Python",
+                    "PostgreSQL",
+                    "SQLAlchemy",
+                    "Celery",
+                    "Clickhouse",
+                    "NoSQL",
+                    "MongoDB"
+                ]
+            },
+            "optional_skills": {
+                "old": [
+                    "fintech/highload",
+                    "Sentry",
+                    "OpenTelemetry",
+                    "Kubernetes",
+                    "Helm",
+                    "TiDB"
+                ],
+                "new": [
+                    "Sentry",
+                    "OpenTelemetry",
+                    "Kubernetes",
+                    "Helm",
+                    "TiDB"
+                ]
+            },
+            "description": {
+                "old": "Разработка и развитие асинхронной микросервисной платформы на Python/FastAPI для высоконагруженного финтеха и эквайринга.",
+                "new": "Разработка асинхронной микросервисной платформы на Python/FastAPI для высоконагруженного финтеха и эквайринга."
+            }
+        }
+    },
+    {
+        "vacancy_id": "4503814c-39fa-5773-b43b-fa21d3818503",
+        "changed_at": "2026-12-07T05:23:51.376457+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (полностью удалённая работа)",
+                "new": "Москва (полностью удалённо)"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "SQL",
+                    "LLM (GPT, Claude, LLaMA, DeepSeek)",
+                    "RAG",
+                    "векторные базы данных",
+                    "промпт-инжиниринг"
+                ],
+                "new": [
+                    "Python",
+                    "SQL",
+                    "LLM",
+                    "RAG",
+                    "Natural Language Processing",
+                    "PROMT"
+                ]
+            },
+            "description": {
+                "old": "Разработка и оптимизация промптов, интеграция RAG-систем и векторных баз данных для чат-ботов и AI-агентов.",
+                "new": "Разработка промптов, чат-ботов и RAG-систем на базе векторных баз данных и LLM-моделей с интеграцией AI-решений в бизнес-процессы."
+            }
+        }
+    },
+    {
+        "vacancy_id": "28347bcb-1406-5377-802a-f72458a9b35a",
+        "changed_at": "2026-12-07T05:26:37.582110+00:00",
+        "changes": {
+            "location": {
+                "old": "Москва (удалёнка по РФ или офис в Казани)",
+                "new": "Москва"
+            },
+            "required_skills": {
+                "old": [
+                    "Python",
+                    "PostgreSQL",
+                    "SQLAlchemy",
+                    "Celery",
+                    "Clickhouse",
+                    "NoSQL",
+                    "MongoDB"
+                ],
+                "new": [
+                    "Python",
+                    "FastAPI",
+                    "asyncio",
+                    "SQL",
+                    "PostgreSQL",
+                    "Redis",
+                    "RabbitMQ",
+                    "Kafka",
+                    "Git",
+                    "Docker",
+                    "Celery"
+                ]
+            }
+        }
     }
 ]

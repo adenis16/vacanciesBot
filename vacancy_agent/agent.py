@@ -1,14 +1,14 @@
+# Работа с Yandex AI и поиск вакансий
 import json
+import os
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 from uuid import NAMESPACE_URL, uuid5
 
-from openai import OpenAI
 from dotenv import load_dotenv
-from logic import rank_vacancies
-import os
-from models import CandidateProfile
-
-# Поиск вакансий через Yandex AI
+from openai import OpenAI, OpenAIError
+from logic import check_search_conditions, find_duplicate, normalize_currency, rank_vacancies
+from models import CandidateProfile, SearchCriteria, SearchTurn, Vacancy
 
 load_dotenv()
 
@@ -16,17 +16,45 @@ YANDEX_API_KEY = os.getenv("YANDEX_API_KEY")
 YANDEX_FOLDER_ID = os.getenv("YANDEX_FOLDER_ID")
 YANDEX_MODEL = os.getenv("YANDEX_MODEL")
 
-client = OpenAI(
-    api_key=os.getenv("YANDEX_API_KEY"),
-    base_url="https://ai.api.cloud.yandex.net/v1",
-    project=os.getenv("YANDEX_FOLDER_ID")
-)
+MAX_SEARCH_ATTEMPTS = 3
+MIN_SEARCH_SCORE = 50
+MIN_SCORE_COVERAGE = 50
 
-def search_vacancies(search_query="Python-разработчик", limit=3):
+client = None
+
+
+def create_response(prompt, **options):
+    global client
+
+    # Клиент нужен только при первом запросе к Yandex AI.
+    if client is None:
+        if not YANDEX_API_KEY or not YANDEX_FOLDER_ID or not YANDEX_MODEL:
+            raise ValueError("Укажите YANDEX_API_KEY, YANDEX_FOLDER_ID и YANDEX_MODEL в .env.")
+        client = OpenAI(
+            api_key=YANDEX_API_KEY,
+            base_url="https://ai.api.cloud.yandex.net/v1",
+            project=YANDEX_FOLDER_ID,
+        )
+    return client.responses.create(
+        model=f"gpt://{YANDEX_FOLDER_ID}/{YANDEX_MODEL}",
+        input=prompt,
+        **options,
+    )
+
+
+def search_vacancies(search_query="Python-разработчик", limit=3, *, criteria=None):
+    constraints = "{}"
+    if criteria is not None:
+        constraints = criteria.model_dump_json(exclude_none=True)
     prompt = f"""
 Найди до {limit} актуальных вакансий по следующему запросу:
 
 {search_query}
+
+Условия поиска в JSON: {constraints}
+Поля из required обязательны. Для остальных полей ищи близкие варианты.
+Если обязательное условие не подтверждено, допускается вернуть вакансию
+с фактическими данными, чтобы приложение могло показать её отдельно.
 
 Для каждой вакансии извлеки:
 - source — название сайта
@@ -79,7 +107,10 @@ def search_vacancies(search_query="Python-разработчик", limit=3):
             continue
 
         source_id = vacancy.get("source_id")
-        if source_id is not None and source_id != "":
+        if type(source_id) is int:
+            source_id = str(source_id)
+            vacancy["source_id"] = source_id
+        if source_id not in (None, ""):
             identity = ("source", vacancy.get("source"), source_id)
         else:
             identity = ("url", vacancy.get("url"))
@@ -87,20 +118,26 @@ def search_vacancies(search_query="Python-разработчик", limit=3):
         vacancy["vacancy_id"] = str(uuid5(NAMESPACE_URL, json.dumps(identity)))
         vacancy["collected_at"] = collected_at
 
-        published_at = vacancy.get("published_at")
-        if isinstance(published_at, str):
-            published_at = published_at.strip()
-            try:
-                vacancy["published_at"] = datetime.fromisoformat(published_at).date()
-            except ValueError:
-                try:
-                    vacancy["published_at"] = datetime.strptime(published_at, "%d.%m.%Y").date()
-                except ValueError:
-                    vacancy["published_at"] = None
-        else:
-            vacancy["published_at"] = None
+        vacancy["published_at"] = parse_publication_date(vacancy.get("published_at"))
 
     return vacancies
+
+
+def parse_publication_date(value):
+    if not isinstance(value, str):
+        return None
+
+    value = value.strip()
+    try:
+        return datetime.fromisoformat(value).date()
+    except ValueError:
+        pass
+
+    try:
+        return datetime.strptime(value, "%d.%m.%Y").date()
+    except ValueError:
+        return None
+
 
 def parse_ai_json(text):
     text = text.strip()
@@ -121,11 +158,7 @@ def parse_ai_json(text):
 
 def request_ai_json(prompt, **options):
     for attempt in range(2):
-        response = client.responses.create(
-            model=f"gpt://{YANDEX_FOLDER_ID}/{YANDEX_MODEL}",
-            input=prompt,
-            **options,
-        )
+        response = create_response(prompt, **options)
         try:
             return parse_ai_json(response.output_text)
         except json.JSONDecodeError:
@@ -165,9 +198,8 @@ def extract_profile(user_text):
 - Верни только JSON, без Markdown и пояснений.
 """
 
-    response = client.responses.create(
-        model=f"gpt://{YANDEX_FOLDER_ID}/{YANDEX_MODEL}",
-        input=prompt,
+    response = create_response(
+        prompt,
         temperature=0.2,
         max_output_tokens=1500
     )
@@ -175,6 +207,262 @@ def extract_profile(user_text):
     profile_data = parse_ai_json(response.output_text)
 
     return CandidateProfile(**profile_data)
+
+
+def interpret_search_message(message, profile, criteria, history, *, draft=None):
+    profile_data = draft
+    if profile is not None:
+        profile_data = profile.model_dump(mode="json", exclude={"search_criteria"})
+
+    context = {
+        "message": message,
+        "profile": profile_data,
+        "criteria": criteria.model_dump(mode="json"),
+        "recent_messages": history[-6:],
+    }
+    prompt = f"""
+Ты управляешь чатом поиска вакансий. Определи намерение пользователя.
+Верни JSON с полями action, message, profile_updates, criteria_updates,
+require, relax и remember.
+
+- action — search для нового поиска или непустого уточнения текущего поиска;
+  reply для ответа без поиска или когда нужно уточнить цель.
+- message — короткий ответ по-русски. Для search опиши, что будешь искать,
+  без выдуманных результатов. Если профессия неизвестна, задай один вопрос.
+- profile_updates — только новые факты о кандидате или исправления его профиля.
+  Допустимые ключи: search_query (основная профессия), required_skills,
+  optional_skills, experience, salary_min, salary_max, currency, location, work_format.
+  При первом содержательном сообщении постарайся заполнить search_query.
+  Пожелания для разового поиска записывай только в criteria_updates.
+- criteria_updates — только явно изменённые условия текущей выдачи. Ключи:
+  query, salary_min, currency, location, work_format. Для сброса используй null.
+  Зарплата — целое число, валюта — код вроде RUB, формат — remote, hybrid или office,
+  город — название города. Переноси явные пожелания из первого сообщения.
+- require и relax — списки добавляемых или снимаемых обязательных условий
+  из salary_min, location, work_format. «Только удалёнка» включает work_format,
+  «от 150 тысяч рублей» включает salary_min и задаёт currency=RUB,
+  «предпочтительно удалённо» задаёт предпочтение без обязательного условия.
+  При неоднозначном важном ограничении уточни его вместо запуска поиска.
+- remember — true, только если пользователь просит запомнить изменение
+  для будущих поисков, например «всегда только удалёнка».
+  Если просят запомнить текущее условие, явно верни его значение и обязательность.
+
+Сохраняй значения, которых пользователь не менял. Используй пустые объекты
+и списки для отсутствующих изменений. Верни только JSON.
+
+Данные диалога:
+{json.dumps(context, ensure_ascii=False)}
+"""
+    data = request_ai_json(prompt, temperature=0.1, max_output_tokens=1500)
+    return SearchTurn.model_validate(data)
+
+
+def apply_search_turn(turn, profile, criteria):
+    # Меняем только те условия, которые пользователь уточнил в этом сообщении.
+    criteria_data = criteria.model_dump()
+    for field, value in turn.criteria_updates.items():
+        if field not in criteria_data or field == "required":
+            raise ValueError(f"Неизвестное поле поиска: {field}")
+        criteria_data[field] = value
+
+    required = set()
+    for field in criteria.required:
+        if field not in turn.relax and criteria_data[field] is not None:
+            required.add(field)
+    required.update(turn.require)
+    criteria_data["required"] = required
+    updated_criteria = SearchCriteria.model_validate(criteria_data)
+
+    profile_data = {}
+    if profile is not None:
+        profile_data = profile.model_dump()
+
+    for field, value in turn.profile_updates.items():
+        if field not in CandidateProfile.model_fields or field == "search_criteria":
+            raise ValueError(f"Неизвестное поле профиля: {field}")
+        profile_data[field] = value
+
+    # До уточнения должности профиль ещё не готов.
+    query = profile_data.get("search_query")
+    if profile is None and not query:
+        return None, updated_criteria
+
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("Укажите должность или направление поиска.")
+    profile_data["search_query"] = query.strip()
+    updated_profile = CandidateProfile.model_validate(profile_data)
+    return updated_profile, updated_criteria
+
+
+def profile_for_search(profile, criteria):
+    profile_data = profile.model_dump(exclude={"search_criteria"})
+    # При смене валюты прежние суммы нельзя переносить в новую валюту.
+    if criteria.currency:
+        search_currency = normalize_currency(criteria.currency)
+        profile_currency = normalize_currency(profile.currency)
+        if search_currency != profile_currency:
+            profile_data["salary_min"] = None
+            profile_data["salary_max"] = None
+        profile_data["currency"] = criteria.currency
+
+    if criteria.salary_min is not None:
+        profile_data["salary_min"] = criteria.salary_min
+        salary_max = profile_data["salary_max"]
+        if salary_max is not None and salary_max < criteria.salary_min:
+            profile_data["salary_max"] = None
+    if criteria.location:
+        profile_data["location"] = criteria.location
+    if criteria.work_format:
+        profile_data["work_format"] = criteria.work_format
+    if criteria.query:
+        profile_data["search_query"] = criteria.query
+
+    return profile_data
+
+
+def propose_next_query(criteria, attempts, counts, feedback_reasons, skills):
+    context = {
+        "criteria": criteria.model_dump(mode="json"),
+        "attempts": attempts,
+        "results": counts,
+        "feedback_reasons": feedback_reasons,
+        "skills": skills[:10],
+    }
+    prompt = f"""
+Предложи один новый поисковый запрос для вакансий после предыдущих попыток.
+Сохрани профессию и обязательные условия. Можно выбрать синоним должности,
+уточнить запрос по указанным кандидатским навыкам или убрать необязательные слова.
+Учитывай причины отклонений как предпочтения. Пустая выдача и неподтверждённое
+условие не дают оснований ослаблять требования.
+Если нового полезного запроса нет, верни {{"query": null}}.
+Иначе верни JSON {{"query": "поисковая фраза до 200 символов"}}.
+
+{json.dumps(context, ensure_ascii=False)}
+"""
+    result = request_ai_json(prompt, temperature=0.2, max_output_tokens=300)
+    if not isinstance(result, dict) or result.get("query") is None:
+        return None
+    return SearchCriteria(query=result["query"]).query
+
+
+def add_search_results(vacancies, raw_vacancies, criteria, rejected_ids):
+    new_count = 0
+    invalid_count = 0
+
+    for item in raw_vacancies:
+        try:
+            vacancy = Vacancy.model_validate(item)
+            url = urlsplit(vacancy.url)
+        except ValueError:
+            invalid_count += 1
+            continue
+        if url.scheme not in {"http", "https"} or not url.hostname or not vacancy.title.strip():
+            invalid_count += 1
+            continue
+        if vacancy.vacancy_id in rejected_ids:
+            continue
+
+        previous = find_duplicate(vacancy, vacancies, match_url=True)
+        if previous is None:
+            vacancies.append(vacancy)
+            new_count += 1
+            continue
+
+        # Повторный поиск может подтвердить условия уже найденной вакансии.
+        previous_mismatches, previous_missing = check_search_conditions(previous, criteria)
+        if previous_mismatches or previous_missing:
+            mismatches, missing = check_search_conditions(vacancy, criteria)
+            if not mismatches and not missing:
+                index = vacancies.index(previous)
+                vacancies[index] = vacancy
+
+    return new_count, invalid_count
+
+
+def rank_search_results(vacancies, profile, criteria):
+    confirmed_results = []
+    unverified_results = []
+    suitable_count = 0
+    counts = {}
+
+    for item in rank_vacancies(vacancies, profile):
+        mismatches, missing = check_search_conditions(item["vacancy"], criteria)
+        for field in mismatches:
+            key = f"mismatch_{field}"
+            counts[key] = counts.get(key, 0) + 1
+        for field in missing:
+            key = f"unverified_{field}"
+            counts[key] = counts.get(key, 0) + 1
+        if mismatches:
+            continue
+
+        item["unverified"] = missing
+        if missing:
+            unverified_results.append(item)
+            continue
+
+        confirmed_results.append(item)
+        # Низкий балл учитываем только при достаточном количестве данных.
+        score = item["score"]
+        if score is None or item["coverage"] < MIN_SCORE_COVERAGE or score >= MIN_SEARCH_SCORE:
+            suitable_count += 1
+
+    ranked = confirmed_results + unverified_results
+    counts["confirmed"] = suitable_count
+    counts["eligible"] = len(ranked)
+    return ranked, counts
+
+
+def search_adaptive(profile, criteria, *, limit=3, feedback=None):
+    query = criteria.query or profile.search_query
+    attempts = []
+    seen_queries = set()
+    vacancies = []
+    invalid_count = 0
+    rejected_ids = set()
+    feedback_reasons = {}
+    if feedback:
+        for vacancy_id, entry in feedback.items():
+            if entry.rating == "negative":
+                rejected_ids.add(vacancy_id)
+                if entry.reason:
+                    feedback_reasons[entry.reason] = feedback_reasons.get(entry.reason, 0) + 1
+
+    scoring_profile = profile_for_search(profile, criteria)
+    ranked = []
+    warning = None
+
+    for attempt in range(MAX_SEARCH_ATTEMPTS):
+        if not query:
+            break
+        query_key = " ".join(query.casefold().split())
+        if query_key in seen_queries:
+            break
+
+        seen_queries.add(query_key)
+        try:
+            raw_vacancies = search_vacancies(query, limit=min(limit * 2, 10), criteria=criteria)
+        except (OpenAIError, ValueError):
+            if not attempts:
+                raise
+            warning = "Один из дополнительных запросов завершился ошибкой."
+            break
+
+        added, invalid = add_search_results(vacancies, raw_vacancies, criteria, rejected_ids)
+        invalid_count += invalid
+        attempts.append({"query": query, "found": len(raw_vacancies), "new": added})
+        ranked, counts = rank_search_results(vacancies, scoring_profile, criteria)
+        if counts["confirmed"] >= limit or attempt + 1 == MAX_SEARCH_ATTEMPTS:
+            break
+        try:
+            query = propose_next_query(
+                criteria, attempts, counts, feedback_reasons, profile.required_skills
+            )
+        except (OpenAIError, ValueError):
+            warning = "Не удалось подобрать следующий поисковый запрос."
+            break
+
+    return ranked[:limit], attempts, invalid_count, warning
 
 def analyze_vacancy(vacancy, profile, score_result):
     vacancy_data = vacancy.model_dump(mode="json")
@@ -233,20 +521,13 @@ def analyze_vacancy(vacancy, profile, score_result):
 
 
 def analyze_ranked_vacancies(vacancies, profile, min_coverage=50):
-    # Приводим профиль к словарю, если передан объект Pydantic
     if isinstance(profile, CandidateProfile):
-        profile_data = profile.model_dump()
-    else:
-        profile_data = profile
+        profile = profile.model_dump()
+    ranked_vacancies = rank_vacancies(vacancies, profile, min_coverage=min_coverage)
+    return add_vacancy_analysis(ranked_vacancies, profile)
 
-    # Выполняем детерминированное ранжирование
-    ranked_vacancies = rank_vacancies(
-        vacancies,
-        profile_data,
-        min_coverage=min_coverage
-    )
 
-    # Добавляем AI-анализ к каждой вакансии
+def add_vacancy_analysis(ranked_vacancies, profile_data):
     for item in ranked_vacancies:
         score_result = {
             "score": item["score"],
@@ -257,7 +538,7 @@ def analyze_ranked_vacancies(vacancies, profile, min_coverage=50):
 
         try:
             analysis = analyze_vacancy(item["vacancy"], profile_data, score_result)
-        except json.JSONDecodeError:
+        except (OpenAIError, ValueError):
             analysis = None
         item["analysis"] = analysis
 

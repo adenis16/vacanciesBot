@@ -1,18 +1,16 @@
 {
     "required_skills": [
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "Redux",
-        "HTML",
-        "CSS"
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Git"
     ],
     "optional_skills": [],
-    "salary_min": 200000,
-    "salary_max": 280000,
+    "salary_min": 60000,
+    "salary_max": null,
     "currency": "RUB",
-    "experience": "4 года",
-    "location": null,
-    "work_format": "удалённая",
-    "search_query": "frontend-разработчик"
+    "experience": "нет коммерческого опыта",
+    "location": "Москва",
+    "work_format": "удалённо",
+    "search_query": "Python-разработчик"
 }

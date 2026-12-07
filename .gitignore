@@ -226,6 +226,9 @@ __marimo__/
 # Но разрешаем шаблон
 !.env.example
 
+# Local vacancy feedback
+/vacancy_agent/data/feedback.json
+
 # Python
 __pycache__/
 *.py[cod]
