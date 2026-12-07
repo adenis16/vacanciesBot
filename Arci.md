@@ -699,7 +699,7 @@ Python применяется для задач, где важны предск�
 ### Установка зависимостей
 
 ```bash
-pip install openai pydantic python-dotenv streamlit
+python -m pip install -r requirements.txt
 ```
 
 ### Настройка `.env`

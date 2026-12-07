@@ -1,0 +1,4 @@
+openai==3.50.0
+pydantic==2.14.3
+python-dotenv==1.2.4
+streamlit==1.68.0
