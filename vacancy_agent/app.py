@@ -12,7 +12,7 @@ from agent import (
     search_adaptive,
 )
 from logic import find_duplicate, update_vacancies
-from models import CandidateProfile, SearchCriteria, VacancyFeedback
+from models import SearchCriteria, VacancyFeedback
 from storage import load_feedback, load_profile, save_feedback, save_profile, save_ranking
 
 st.set_page_config(
@@ -245,10 +245,10 @@ def update_chat_preferences(turn, state):
     saved_profile = state["saved_profile"]
     saved_criteria = state["saved_criteria"]
     first_profile = saved_profile is None and profile is not None
-    if turn.remember:
+    if first_profile:
+        saved_profile, saved_criteria = profile, criteria
+    elif turn.remember:
         saved_profile, saved_criteria = apply_search_turn(turn, saved_profile, saved_criteria)
-    if first_profile and saved_profile is None:
-        saved_profile = profile
     if saved_profile is not None and (first_profile or turn.remember):
         saved_profile = saved_profile.model_copy(update={"search_criteria": saved_criteria})
         save_profile(saved_profile)
@@ -369,13 +369,10 @@ if prompt and prompt.strip():
 
             reply = {"role": "assistant", "content": turn.message}
             if turn.action == "search":
-                if profile is None and not criteria.query:
+                if profile is None:
                     reply["content"] = "Какую должность или направление вы ищете?"
                 else:
-                    search_profile = profile
-                    if search_profile is None:
-                        search_profile = CandidateProfile(search_query=criteria.query)
-                    reply = run_search(search_profile, criteria, search_limit, feedback)
+                    reply = run_search(profile, criteria, search_limit, feedback)
             if turn.remember and state["saved_profile"] is not None:
                 reply["content"] += " Сохранил изменения для следующих поисков."
             messages.append(reply)

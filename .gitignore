@@ -228,6 +228,7 @@ __marimo__/
 
 # Local vacancy feedback
 /vacancy_agent/data/feedback.json
+/vacancy_agent/data/profile.json
 
 # Python
 __pycache__/

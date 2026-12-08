@@ -232,7 +232,10 @@ require, relax и remember.
 - profile_updates — только новые факты о кандидате или исправления его профиля.
   Допустимые ключи: search_query (основная профессия), required_skills,
   optional_skills, experience, salary_min, salary_max, currency, location, work_format.
-  При первом содержательном сообщении постарайся заполнить search_query.
+  Пока в profile нет search_query, формируй начальный профиль из сообщения
+  и черновика. Как только понятна должность, обязательно укажи search_query
+  и извлеки все сообщённые навыки, опыт, зарплату, город и формат работы.
+  Если должность ещё неизвестна, пропусти search_query и задай уточняющий вопрос.
   Пожелания для разового поиска записывай только в criteria_updates.
 - criteria_updates — только явно изменённые условия текущей выдачи. Ключи:
   query, salary_min, currency, location, work_format. Для сброса используй null.
@@ -284,12 +287,16 @@ def apply_search_turn(turn, profile, criteria):
 
     # До уточнения должности профиль ещё не готов.
     query = profile_data.get("search_query")
-    if profile is None and not query:
-        return None, updated_criteria
+    if isinstance(query, str):
+        query = query.strip()
+    if profile is None and query in (None, ""):
+        query = updated_criteria.query
+        if query is None:
+            return None, updated_criteria
 
-    if not isinstance(query, str) or not query.strip():
+    if not isinstance(query, str) or not query:
         raise ValueError("Укажите должность или направление поиска.")
-    profile_data["search_query"] = query.strip()
+    profile_data["search_query"] = query
     updated_profile = CandidateProfile.model_validate(profile_data)
     return updated_profile, updated_criteria
 
