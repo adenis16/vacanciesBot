@@ -34,6 +34,9 @@ class Vacancy(BaseModel):
     description: str | None = None
     published_at: date | None = None
     collected_at: datetime
+    source_url: str | None = None
+    checked_fields: list[str] = Field(default_factory=list)
+    status: Literal["active", "closed", "unknown"] = "unknown"
 
     @model_validator(mode="after")
     def check_salary_range(self):

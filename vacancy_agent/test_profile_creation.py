@@ -1,14 +1,12 @@
 import json
 import unittest
-from functools import partial
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from streamlit.testing.v1 import AppTest
 
-from storage import load_profile, save_profile
+from storage import load_profile
 
 
 class ProfileCreationTest(unittest.TestCase):
@@ -24,19 +22,19 @@ class ProfileCreationTest(unittest.TestCase):
         create = Mock(return_value=SimpleNamespace(output_text=json.dumps(api_response)))
         client = SimpleNamespace(responses=SimpleNamespace(create=create))
 
-        with TemporaryDirectory() as directory:
-            profile_path = Path(directory) / "profile.json"
-            with (
-                patch("agent.client", client),
-                patch("agent.search_adaptive", return_value=([], [], 0, None)),
-                patch("storage.load_profile", partial(load_profile, profile_path)),
-                patch("storage.save_profile", partial(save_profile, filename=profile_path)),
-                patch("storage.load_feedback", return_value={}),
-                patch("storage.save_ranking"),
-            ):
-                app = AppTest.from_file(str(Path(__file__).with_name("app.py"))).run()
-                self.assertFalse(profile_path.exists())
-                app.chat_input[0].set_value(user_query).run()
+        app_path = str(Path(__file__).with_name("app.py"))
+        with (
+            patch.dict("os.environ", {"VACANCIES_LOCAL_MODE": "0"}),
+            patch("agent.client", client),
+            patch("agent.search_adaptive", return_value=([], [], 0, None)),
+        ):
+            app = AppTest.from_file(app_path).run()
+            profile_path = Path(app.session_state["temporary_data"].name) / "profile.json"
+            self.assertFalse(profile_path.exists())
+            app.chat_input[0].set_value(user_query).run()
+            other_session = AppTest.from_file(app_path).run()
+            self.assertFalse(other_session.exception)
+            self.assertIsNone(other_session.session_state["saved_profile"])
 
             self.assertFalse(app.exception)
             create.assert_called_once()

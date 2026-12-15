@@ -3,30 +3,53 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from threading import Lock
+from threading import RLock
 
 from models import CandidateProfile, Vacancy, VacancyFeedback
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 FEEDBACK_FILE = DATA_DIR / "feedback.json"
-feedback_lock = Lock()
+storage_lock = RLock()
 
 
 def write_json(filename, data, *, default=None):
     path = Path(filename)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=4, default=default)
+    with storage_lock:
+        temporary_path = None
+        try:
+            with NamedTemporaryFile(
+                dir=path.parent, encoding="utf-8", mode="w", delete=False
+            ) as file:
+                temporary_path = Path(file.name)
+                json.dump(data, file, ensure_ascii=False, indent=4, default=default)
+            temporary_path.replace(path)
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+
+
+def read_json(path, default):
+    with storage_lock:
+        if not path.exists():
+            return default
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except ValueError as error:
+            raise ValueError(f"Файл {path.name} повреждён.") from error
+        if not isinstance(data, type(default)):
+            raise ValueError(f"Неверный формат файла {path.name}.")
+        return data
 
 
 def load_profile(filename=DATA_DIR / "profile.json"):
     path = Path(filename)
-    if not path.exists():
-        return None
-    content = path.read_text(encoding="utf-8-sig").strip()
+    with storage_lock:
+        if not path.exists():
+            return None
+        content = path.read_text(encoding="utf-8-sig").strip()
     if not content:
         return None
-
     return CandidateProfile.model_validate_json(content)
 
 
@@ -35,121 +58,102 @@ def save_profile(profile, filename=DATA_DIR / "profile.json"):
 
 
 def save_vacancies(vacancies, filename=DATA_DIR / "vacancies.json"):
-    data = []
-    for vacancy in vacancies:
-        data.append(vacancy.model_dump(mode="json"))
-
-    write_json(filename, data)
+    write_json(filename, [item.model_dump(mode="json") for item in vacancies])
 
 
 def load_vacancies(filename=DATA_DIR / "vacancies.json"):
-    path = Path(filename)
+    with storage_lock:
+        path = Path(filename)
+        if path.exists() and not path.read_text(encoding="utf-8-sig").strip():
+            return []
+        return [Vacancy.model_validate(item) for item in read_json(path, [])]
 
-    if not path.exists():
-        return []
 
-    with open(path, "r", encoding="utf-8") as file:
-        content = file.read().strip()
-
-    if not content:
-        return []
-
-    vacancy_dicts = json.loads(content)
-
-    return [Vacancy(**vacancy_dict) for vacancy_dict in vacancy_dicts]
+def make_history_entry(vacancy_id, changes):
+    return {
+        "vacancy_id": vacancy_id,
+        "changed_at": datetime.now(timezone.utc).isoformat(),
+        "changes": changes,
+    }
 
 
 def save_history(vacancy_id, changes, filename=DATA_DIR / "history.json"):
     if not changes:
         return
+    with storage_lock:
+        path = Path(filename)
+        history = read_json(path, [])
+        history.append(make_history_entry(vacancy_id, changes))
+        write_json(path, history, default=str)
 
-    path = Path(filename)
-    history = []
-    if path.exists():
-        with path.open("r", encoding="utf-8") as file:
-            history = json.load(file)
 
-    history_entry = {
-        "vacancy_id": vacancy_id,
-        "changed_at": datetime.now(timezone.utc).isoformat(),
-        "changes": changes
-    }
+def load_archive(data_dir=DATA_DIR):
+    path = data_dir / "archive.json"
+    with storage_lock:
+        if path.exists():
+            data = read_json(path, {})
+            vacancies = data.get("vacancies")
+            history = data.get("history")
+            if not isinstance(vacancies, list):
+                raise ValueError("Неверный формат файла archive.json.")
+            vacancies = [Vacancy.model_validate(item) for item in vacancies]
+        else:
+            vacancies = load_vacancies(data_dir / "vacancies.json")
+            history = read_json(data_dir / "history.json", [])
+        if not isinstance(history, list) or any(
+            not isinstance(item, dict) or not isinstance(item.get("changes"), dict)
+            for item in history
+        ):
+            raise ValueError("Неверный формат истории вакансий.")
+        return vacancies, history
 
-    history.append(history_entry)
 
-    write_json(path, history, default=str)
+def save_archive(vacancies, history, data_dir=DATA_DIR):
+    # Версии и история записываются вместе.
+    write_json(data_dir / "archive.json", {
+        "vacancies": [vacancy.model_dump(mode="json") for vacancy in vacancies],
+        "history": history,
+    }, default=str)
 
 
 def save_ranking(ranked_vacancies, filename=DATA_DIR / "ranking.json"):
     ranking_data = []
-
     for item in ranked_vacancies:
         ranking_data.append({
+            **item,
             "vacancy": item["vacancy"].model_dump(mode="json"),
-            "score": item["score"],
-            "details": item["details"],
-            "available_points": item["available_points"],
-            "coverage": item["coverage"],
-            "analysis": item["analysis"],
-            "unverified": item.get("unverified", []),
         })
 
     data = {
         "calculated_at": datetime.now(timezone.utc).isoformat(),
-        "items": ranking_data
+        "items": ranking_data,
     }
-
     write_json(filename, data)
 
 
 def load_ranking(filename=DATA_DIR / "ranking.json"):
-    path = Path(filename)
-
-    if not path.exists():
-        return []
-
-    with open(path, "r", encoding="utf-8") as file:
-        data = json.load(file)
-
-    return data.get("items", [])
+    data = read_json(Path(filename), {})
+    items = data.get("items", [])
+    if not isinstance(items, list):
+        raise ValueError("Неверный формат результатов ранжирования.")
+    return items
 
 
 def load_feedback(filename=FEEDBACK_FILE):
-    path = Path(filename)
-    if not path.exists():
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError("Файл оценок должен содержать объект JSON.")
-
-    feedback = {}
-    for vacancy_id, entry in data.items():
-        feedback[vacancy_id] = VacancyFeedback.model_validate(entry)
-
-    return feedback
+    data = read_json(Path(filename), {})
+    return {key: VacancyFeedback.model_validate(entry) for key, entry in data.items()}
 
 
 def save_feedback(entry, filename=FEEDBACK_FILE):
-    path = Path(filename)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    # Обновляем файл по одному отзыву за раз, чтобы не потерять чужую запись.
-    with feedback_lock:
-        feedback = load_feedback(path)
+    with storage_lock:
+        feedback = load_feedback(filename)
         feedback[entry.vacancy_id] = entry
-        data = {}
-        for vacancy_id, saved_entry in feedback.items():
-            data[vacancy_id] = saved_entry.model_dump(mode="json")
+        write_json(filename, {key: value.model_dump(mode="json") for key, value in feedback.items()})
 
-        # Заменяем основной файл только после записи полного JSON.
-        temporary_path = None
-        try:
-            with NamedTemporaryFile(
-                dir=path.parent, encoding="utf-8", mode="w", delete=False
-            ) as file:
-                temporary_path = Path(file.name)
-                json.dump(data, file, ensure_ascii=False, indent=4)
-            temporary_path.replace(path)
-        finally:
-            if temporary_path is not None:
-                temporary_path.unlink(missing_ok=True)
+
+def delete_feedback(vacancy_id, filename=FEEDBACK_FILE):
+    with storage_lock:
+        feedback = load_feedback(filename)
+        if vacancy_id in feedback:
+            del feedback[vacancy_id]
+            write_json(filename, {key: value.model_dump(mode="json") for key, value in feedback.items()})
