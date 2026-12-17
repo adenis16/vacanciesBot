@@ -1,0 +1,1903 @@
+{
+  "metadata": {
+    "date": "2026-12-17",
+    "source": "Хабр Карьера",
+    "label_author": "Codex",
+    "review_status": "Разметка ИИ-ассистентом по текстам вакансий без независимой экспертной проверки.",
+    "label_rules": {
+      "подходит": "Должность и основные требования совпадают, все обязательные условия профиля подтверждены.",
+      "частично подходит": "Направление близкое, но есть заметный пробел по стеку или уровню либо не хватает сведений об обязательном условии.",
+      "не подходит": "Явно нарушено обязательное условие, заявленный стаж ниже обязательного минимума либо основное направление работы отличается."
+    },
+    "collection": "Реальные карточки отобраны из первых 16 результатов каждого запроса к каталогу. Порядок внутри каждой попытки сохранён. Разметка учитывает полный текст объявления. В наборе сохранены структурированные поля адаптера без полных текстов объявлений.",
+    "split": "28 пар в разработческой и 12 пар в контрольной выборке. Профили и карточки между выборками не пересекаются.",
+    "attempts": "Первый и уточнённый запросы к каталогу заданы при сборе. Воспроизведение использует зафиксированный порядок и проверяет правила ранжирования и остановки. Ответов или замеров Yandex AI в наборе нет.",
+    "versions": "По каждой вакансии собран один снимок. Исторические пары не включены."
+  },
+  "profiles": [
+    {
+      "id": "python-backend",
+      "split": "development",
+      "profile": {
+        "search_query": "Python backend",
+        "required_skills": [
+          "Python",
+          "Django",
+          "FastAPI",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "REST",
+          "Docker",
+          "Git",
+          "Linux",
+          "Asyncio",
+          "Pytest",
+          "Redis"
+        ],
+        "experience": "3 года",
+        "work_format": "remote"
+      },
+      "criteria": {
+        "work_format": "remote",
+        "required": [
+          "work_format"
+        ]
+      },
+      "notes": "Три года коммерческой разработки API. В Москве может посещать офис по желанию. Ищет разработку серверных приложений уровня Middle. Опыт с ETL, LLM и ML в профиле не заявлен.",
+      "pairs": [
+        {
+          "label": "не подходит",
+          "reason": "Роль Principal и минимум семь лет коммерческого бэкенда превышают три года кандидата.",
+          "vacancy": {
+            "vacancy_id": "7c6f44e0-e8a0-50c9-9973-5224a1725c7e",
+            "source": "career.habr.com",
+            "source_id": "1000168525",
+            "url": "https://career.habr.com/vacancies/1000168525",
+            "title": "Principal backend engineer / Python",
+            "company": "YoloPrice",
+            "location": "Russia",
+            "salary_min": null,
+            "salary_max": 420000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "REST",
+              "CI/CD",
+              "Базы данных",
+              "Разработка программного обеспечения",
+              "Google Cloud Platform",
+              "Redis"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-25",
+            "collected_at": "2026-12-17T06:32:27.595218Z",
+            "source_url": "https://career.habr.com/vacancies/1000168525",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Python, FastAPI и PostgreSQL совпадают. Указан гибрид с возможностью посещения офиса, а полная удалёнка не подтверждена.",
+          "vacancy": {
+            "vacancy_id": "0cfd736d-03ea-54ae-8bb0-1236b93bd169",
+            "source": "career.habr.com",
+            "source_id": "1000170497",
+            "url": "https://career.habr.com/vacancies/1000170497",
+            "title": "Python Backend разработчик",
+            "company": "Главный радиочастотный центр",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "FastAPI",
+              "Микросервисная архитектура",
+              "Kubernetes",
+              "Нагрузочное тестирование",
+              "Selenium",
+              "Асинхронное программирование",
+              "Redis",
+              "Python",
+              "PostgreSQL"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-19",
+            "collected_at": "2026-12-17T06:32:27.602116Z",
+            "source_url": "https://career.habr.com/vacancies/1000170497",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Даже при совпадении Python требуется минимум семь лет коммерческой разработки.",
+          "vacancy": {
+            "vacancy_id": "b4f57e62-8360-5679-a03e-5f32a757dc0c",
+            "source": "career.habr.com",
+            "source_id": "1000166424",
+            "url": "https://career.habr.com/vacancies/1000166424",
+            "title": "Бэкенд разработчик Java | Python | Go | C++",
+            "company": "Яндекс",
+            "location": null,
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Многопоточность",
+              "Высоконагруженные системы",
+              "Микросервисная архитектура"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-09",
+            "collected_at": "2026-12-17T06:32:27.602323Z",
+            "source_url": "https://career.habr.com/vacancies/1000166424",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Вакансия по Python и FastAPI, но три дня в неделю нужно работать из офиса.",
+          "vacancy": {
+            "vacancy_id": "d30fd6fc-6d0f-556a-a93a-b390a73526ac",
+            "source": "career.habr.com",
+            "source_id": "1000170964",
+            "url": "https://career.habr.com/vacancies/1000170964",
+            "title": "Backend-разработчик",
+            "company": "Ростелеком",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Python",
+              "FastAPI",
+              "Asyncio",
+              "Apache Kafka",
+              "Высоконагруженные системы"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-01",
+            "collected_at": "2026-12-17T06:32:27.595025Z",
+            "source_url": "https://career.habr.com/vacancies/1000170964",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "подходит",
+          "reason": "Middle-бэкенд на Django с SQL и PostgreSQL. Полная удалёнка доступна, а основной стек и уровень совпадают.",
+          "vacancy": {
+            "vacancy_id": "392ffff6-8d6e-5915-87cc-22b385fde75e",
+            "source": "career.habr.com",
+            "source_id": "1000170622",
+            "url": "https://career.habr.com/vacancies/1000170622",
+            "title": "Middle Backend-разработчик (Python/Django)",
+            "company": "Traffic Light",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Django",
+              "Linux",
+              "Python"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-23",
+            "collected_at": "2026-12-17T06:32:27.595619Z",
+            "source_url": "https://career.habr.com/vacancies/1000170622",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Бэкенд на Django и удалёнка совпадают. Вакансия рассчитана на Junior, а кандидат ищет задачи уровня Middle.",
+          "vacancy": {
+            "vacancy_id": "aa9f0ebd-a1ec-5e76-9dad-9296dc5d088a",
+            "source": "career.habr.com",
+            "source_id": "1000170621",
+            "url": "https://career.habr.com/vacancies/1000170621",
+            "title": "Backend-разработчик (Python/Django)",
+            "company": "Traffic Light",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Django",
+              "Linux",
+              "Python"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-23",
+            "collected_at": "2026-12-17T06:32:28.521868Z",
+            "source_url": "https://career.habr.com/vacancies/1000170621",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Основной стек Java, кандидат ищет Python-бэкенд.",
+          "vacancy": {
+            "vacancy_id": "18760bff-723c-5c9c-8084-bec49a7e3b72",
+            "source": "career.habr.com",
+            "source_id": "1000164618",
+            "url": "https://career.habr.com/vacancies/1000164618",
+            "title": "Middle+ Java Backend Developer",
+            "company": "IRLIX",
+            "location": "Ульяновск",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Java"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-23",
+            "collected_at": "2026-12-17T06:32:28.555573Z",
+            "source_url": "https://career.habr.com/vacancies/1000164618",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Работа посвящена тестированию, хотя Python и API встречаются в требованиях.",
+          "vacancy": {
+            "vacancy_id": "111cdcd2-9493-5f80-8327-aa1a649e0de5",
+            "source": "career.habr.com",
+            "source_id": "1000167801",
+            "url": "https://career.habr.com/vacancies/1000167801",
+            "title": "Senior QA Engineer — Web, Backend, API, Linux",
+            "company": "IT-hunter",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "MySQL",
+              "Redis",
+              "Golang",
+              "Linux",
+              "ООП",
+              "SQL",
+              "PHP",
+              "Python"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-30",
+            "collected_at": "2026-12-17T06:32:28.620926Z",
+            "source_url": "https://career.habr.com/vacancies/1000167801",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Есть Python и выбор удалёнки. Основные задачи связаны с ETL и платформой данных, а FastAPI указан как преимущество.",
+          "vacancy": {
+            "vacancy_id": "0183a6df-775d-5a1e-80cb-de076742e481",
+            "source": "career.habr.com",
+            "source_id": "1000171119",
+            "url": "https://career.habr.com/vacancies/1000171119",
+            "title": "Data Engineer / Python Developer",
+            "company": "SM Lab",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "SQL",
+              "ETL",
+              "Apache Airflow",
+              "FastAPI",
+              "Flask",
+              "Grafana",
+              "Apache Hadoop"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-16",
+            "collected_at": "2026-12-17T06:32:28.747556Z",
+            "source_url": "https://career.habr.com/vacancies/1000171119",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Позиция связана с разработкой учебного курса и требует коммерческого Node.js, которого в профиле нет.",
+          "vacancy": {
+            "vacancy_id": "19ae4036-f124-5534-be4d-c10feab45429",
+            "source": "career.habr.com",
+            "source_id": "1000169624",
+            "url": "https://career.habr.com/vacancies/1000169624",
+            "title": "Лид курса «Бэкенд-разработка»",
+            "company": "Центральный университет",
+            "location": "Москва",
+            "salary_min": 50000,
+            "salary_max": 70000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "PART_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Node.js",
+              "TypeScript",
+              "PostgreSQL",
+              "Docker",
+              "Redis",
+              "CI/CD"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-03",
+            "collected_at": "2026-12-17T06:32:28.832816Z",
+            "source_url": "https://career.habr.com/vacancies/1000169624",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Карточка допускает удалённую работу, а в описании указан московский офис без пояснения формата. Дополнительно нужен практический опыт с языковыми моделями.",
+          "vacancy": {
+            "vacancy_id": "2cc46ade-691d-527f-9a41-55e421fcce0b",
+            "source": "career.habr.com",
+            "source_id": "1000170305",
+            "url": "https://career.habr.com/vacancies/1000170305",
+            "title": "AI Engineer / Python Developer | LLM Agents & Rag |",
+            "company": "ДеФакто",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Docker",
+              "FastAPI",
+              "SQL",
+              "Python",
+              "Git"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-17",
+            "collected_at": "2026-12-17T06:32:29.514290Z",
+            "source_url": "https://career.habr.com/vacancies/1000170305",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Python, FastAPI, PostgreSQL, три года опыта и удалёнка совпадают. Работа над AI-агентами требует профильного LLM-опыта.",
+          "vacancy": {
+            "vacancy_id": "b5e09de6-ff82-57c8-ba48-379aea62c19e",
+            "source": "career.habr.com",
+            "source_id": "1000170599",
+            "url": "https://career.habr.com/vacancies/1000170599",
+            "title": "Senior AI Engineer (Python / LLM / AI Agents)",
+            "company": "AGIMA",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "LLM",
+              "Langgraph",
+              "FastAPI",
+              "Asyncio",
+              "PostgreSQL",
+              "Apache Kafka"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-23",
+            "collected_at": "2026-12-17T06:32:29.547896Z",
+            "source_url": "https://career.habr.com/vacancies/1000170599",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Это машинное обучение с офисом в Новосибирске, а кандидат ищет удалённый бэкенд.",
+          "vacancy": {
+            "vacancy_id": "fa9d5b7b-18b1-5ea7-9401-c9a9c1e7a3bd",
+            "source": "career.habr.com",
+            "source_id": "1000168375",
+            "url": "https://career.habr.com/vacancies/1000168375",
+            "title": "ML Разработчик (Новосибирск, офис)",
+            "company": "True Engineering",
+            "location": "Новосибирск",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "PyTorch",
+              "NumPy",
+              "Pandas",
+              "Python",
+              "Kubernetes",
+              "CI/CD",
+              "Docker",
+              "Langgraph",
+              "LLM",
+              "LangChain"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-18",
+            "collected_at": "2026-12-17T06:32:29.764461Z",
+            "source_url": "https://career.habr.com/vacancies/1000168375",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Подходят удалёнка, бэкенд на Python, FastAPI и PostgreSQL. В основных требованиях есть Kafka и понимание RAG, которых кандидат не указал.",
+          "vacancy": {
+            "vacancy_id": "fd22811b-b3da-549d-b534-b8e102cd078b",
+            "source": "career.habr.com",
+            "source_id": "1000169407",
+            "url": "https://career.habr.com/vacancies/1000169407",
+            "title": "Python-разработчик AI-сервисов (LLM / RAG)",
+            "company": "QSOFT",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "Apache Kafka",
+              "Высоконагруженные системы"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-20",
+            "collected_at": "2026-12-17T06:32:29.797712Z",
+            "source_url": "https://career.habr.com/vacancies/1000169407",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "query": "Python backend",
+          "source_url": "https://career.habr.com/vacancies?q=Python+backend",
+          "vacancy_ids": [
+            "7c6f44e0-e8a0-50c9-9973-5224a1725c7e",
+            "0cfd736d-03ea-54ae-8bb0-1236b93bd169",
+            "b4f57e62-8360-5679-a03e-5f32a757dc0c",
+            "d30fd6fc-6d0f-556a-a93a-b390a73526ac",
+            "392ffff6-8d6e-5915-87cc-22b385fde75e",
+            "aa9f0ebd-a1ec-5e76-9dad-9296dc5d088a",
+            "18760bff-723c-5c9c-8084-bec49a7e3b72",
+            "111cdcd2-9493-5f80-8327-aa1a649e0de5",
+            "0183a6df-775d-5a1e-80cb-de076742e481",
+            "19ae4036-f124-5534-be4d-c10feab45429"
+          ]
+        },
+        {
+          "query": "Python Django FastAPI",
+          "source_url": "https://career.habr.com/vacancies?q=Python+Django+FastAPI",
+          "vacancy_ids": [
+            "2cc46ade-691d-527f-9a41-55e421fcce0b",
+            "b5e09de6-ff82-57c8-ba48-379aea62c19e",
+            "fa9d5b7b-18b1-5ea7-9401-c9a9c1e7a3bd",
+            "fd22811b-b3da-549d-b534-b8e102cd078b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react-frontend",
+      "split": "development",
+      "profile": {
+        "search_query": "Frontend React",
+        "required_skills": [
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "Next.js",
+          "Redux",
+          "REST",
+          "Git",
+          "Jest",
+          "Docker"
+        ],
+        "experience": "4 года",
+        "work_format": "remote"
+      },
+      "criteria": {
+        "work_format": "remote",
+        "required": [
+          "work_format"
+        ]
+      },
+      "notes": "Четыре года фронтенд-разработки, есть высшее техническое образование и английский для чтения документации. Рассматривает самостоятельную инженерную позицию. Коммерческий бэкенд и управление командой в профиле не указаны.",
+      "pairs": [
+        {
+          "label": "подходит",
+          "reason": "Фронтенд с JavaScript, TypeScript и React. Предлагается удалёнка, требования по образованию и чтению документации закрыты.",
+          "vacancy": {
+            "vacancy_id": "4f2d6314-0594-599f-a9f7-d1974cc5643c",
+            "source": "career.habr.com",
+            "source_id": "1000170174",
+            "url": "https://career.habr.com/vacancies/1000170174",
+            "title": "Frontend разработчик",
+            "company": "Инфраструктурная сервисная компания",
+            "location": "Москва",
+            "salary_min": 200000,
+            "salary_max": 300000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "React",
+              "Redux",
+              "TypeScript",
+              "Java",
+              "PostgreSQL",
+              "Kubernetes"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-17",
+            "collected_at": "2026-12-17T06:32:36.811829Z",
+            "source_url": "https://career.habr.com/vacancies/1000170174",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Фулстек требует от пяти лет коммерческой разработки и существенного опыта серверного Go.",
+          "vacancy": {
+            "vacancy_id": "a30c5770-2a5d-5fc1-b2f1-ec1649135170",
+            "source": "career.habr.com",
+            "source_id": "1000169585",
+            "url": "https://career.habr.com/vacancies/1000169585",
+            "title": "Fullstack-разработчик (Golang+React)",
+            "company": "Employ City",
+            "location": null,
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Golang",
+              "TypeScript",
+              "React",
+              "gRPC",
+              "MySQL",
+              "Apache Kafka",
+              "Docker",
+              "Kubernetes"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-28",
+            "collected_at": "2026-12-17T06:32:36.854186Z",
+            "source_url": "https://career.habr.com/vacancies/1000169585",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "React, Next.js, TypeScript и удалёнка совпадают. Работа также требует уверенного PHP и Laravel.",
+          "vacancy": {
+            "vacancy_id": "aeb13894-2aa3-5a30-aedf-57de48d52eab",
+            "source": "career.habr.com",
+            "source_id": "1000171023",
+            "url": "https://career.habr.com/vacancies/1000171023",
+            "title": "Fullstack-разработчик (PHP / Laravel + React)",
+            "company": "TEDDY FOOD",
+            "location": "Russia",
+            "salary_min": 70000,
+            "salary_max": 100000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "PART_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Git",
+              "Docker",
+              "CI/CD",
+              "MySQL",
+              "Nginx",
+              "Laravel",
+              "REST"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-07",
+            "collected_at": "2026-12-17T06:32:36.885759Z",
+            "source_url": "https://career.habr.com/vacancies/1000171023",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Руководитель команды фронтенда на Vue и Nuxt. У кандидата React и опыт индивидуального разработчика.",
+          "vacancy": {
+            "vacancy_id": "7aa91b29-b8e3-5339-92ee-633159f3438c",
+            "source": "career.habr.com",
+            "source_id": "1000170563",
+            "url": "https://career.habr.com/vacancies/1000170563",
+            "title": "Head of Frontend (UI)",
+            "company": "Marfatech",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Vue.js",
+              "Nuxt.js",
+              "Node.js"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-20",
+            "collected_at": "2026-12-17T06:32:36.919954Z",
+            "source_url": "https://career.habr.com/vacancies/1000170563",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Нужно управлять большой командой и работать с Vue/Nuxt. Такой опыт в профиле не заявлен.",
+          "vacancy": {
+            "vacancy_id": "8742bbb9-dc17-51d6-ac80-7c92b7d8c94d",
+            "source": "career.habr.com",
+            "source_id": "1000168750",
+            "url": "https://career.habr.com/vacancies/1000168750",
+            "title": "Head of Frontend / Head of UI",
+            "company": "IT-hunter",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "JavaScript",
+              "Nuxt.js",
+              "Vue.js",
+              "Node.js",
+              "TypeScript"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-02",
+            "collected_at": "2026-12-17T06:32:37.073204Z",
+            "source_url": "https://career.habr.com/vacancies/1000168750",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Подходят удалёнка, React, Next.js, TypeScript и стаж. Роль также включает серверную работу на PHP/Laravel.",
+          "vacancy": {
+            "vacancy_id": "4e305c03-5f5c-5307-8272-d9a3fd6a967a",
+            "source": "career.habr.com",
+            "source_id": "1000162130",
+            "url": "https://career.habr.com/vacancies/1000162130",
+            "title": "Fullstack разработчик",
+            "company": "Upjet",
+            "location": "Москва",
+            "salary_min": 130000,
+            "salary_max": 130000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Docker",
+              "Git",
+              "Next.js",
+              "PHP",
+              "Laravel",
+              "TypeScript",
+              "React"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-04",
+            "collected_at": "2026-12-17T06:32:37.618644Z",
+            "source_url": "https://career.habr.com/vacancies/1000162130",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Это тимлид фулстека с требованиями от пяти лет и управлением разработчиками.",
+          "vacancy": {
+            "vacancy_id": "65c4e3bc-ff3d-5440-be38-b6d3e9510542",
+            "source": "career.habr.com",
+            "source_id": "1000169758",
+            "url": "https://career.habr.com/vacancies/1000169758",
+            "title": "Team Lead Fullstack-разработчик",
+            "company": "AGIMA",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Управление людьми",
+              "Fullstack",
+              "Saas",
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Python"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-10",
+            "collected_at": "2026-12-17T06:32:37.667561Z",
+            "source_url": "https://career.habr.com/vacancies/1000169758",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Удалёнка и фронтенд на React/TypeScript подходят. Роль включает Python-бэкенд и эксплуатацию систем.",
+          "vacancy": {
+            "vacancy_id": "8c23af19-329d-508d-94fc-ebfe7bf9eccb",
+            "source": "career.habr.com",
+            "source_id": "1000167746",
+            "url": "https://career.habr.com/vacancies/1000167746",
+            "title": "Fullstack-разработчик",
+            "company": "МТС Web Services",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "TypeScript",
+              "React",
+              "Python",
+              "PostgreSQL",
+              "CI/CD",
+              "Git",
+              "Kubernetes"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-07",
+            "collected_at": "2026-12-17T06:32:37.789561Z",
+            "source_url": "https://career.habr.com/vacancies/1000167746",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "React и TypeScript подходят, но это стажировка. Возможность полностью удалённой работы не подтверждена.",
+          "vacancy": {
+            "vacancy_id": "a61df1fa-bb0b-59d2-b245-092db028aeb3",
+            "source": "career.habr.com",
+            "source_id": "1000168347",
+            "url": "https://career.habr.com/vacancies/1000168347",
+            "title": "Стажёр-фронтенд разработчик",
+            "company": "ИТ-компания «Лоция»",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Git",
+              "React",
+              "JSON",
+              "JavaScript",
+              "TypeScript"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-19",
+            "collected_at": "2026-12-17T06:32:37.824743Z",
+            "source_url": "https://career.habr.com/vacancies/1000168347",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Доступна удалёнка и подходит стаж. Основная работа фулстек, а React и TypeScript указаны как полезные навыки.",
+          "vacancy": {
+            "vacancy_id": "43b35081-dc1a-5362-bb00-73819c725ba9",
+            "source": "career.habr.com",
+            "source_id": "1000171105",
+            "url": "https://career.habr.com/vacancies/1000171105",
+            "title": "AI-first, fullstack разработчик",
+            "company": "MobileUp",
+            "location": null,
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Claude Code",
+              "Codex",
+              "Cursor",
+              "Git",
+              "Java Spring Framework",
+              "PostgreSQL",
+              "React",
+              "REST"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-14",
+            "collected_at": "2026-12-17T06:32:38.295483Z",
+            "source_url": "https://career.habr.com/vacancies/1000171105",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Обязательны гибрид в Санкт-Петербурге и пять лет коммерческой разработки на Python.",
+          "vacancy": {
+            "vacancy_id": "cd310fff-9ef3-5117-841b-c9a405cb3d96",
+            "source": "career.habr.com",
+            "source_id": "1000171118",
+            "url": "https://career.habr.com/vacancies/1000171118",
+            "title": "Middle/middle+ fullstack-разработчик (Python / TypeScript)",
+            "company": "Газпром добыча Надым",
+            "location": "Санкт-Петербург",
+            "salary_min": 180000,
+            "salary_max": 250000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Git",
+              "SQL",
+              "Python",
+              "Linux",
+              "PostgreSQL",
+              "Базы данных",
+              "Apache Kafka",
+              "Redis",
+              "CI/CD",
+              "REST"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-16",
+            "collected_at": "2026-12-17T06:32:30.195933Z",
+            "source_url": "https://career.habr.com/vacancies/1000171118",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Позиция архитектора и технического директора требует от восьми лет опыта и управления командами.",
+          "vacancy": {
+            "vacancy_id": "b0f16a9b-68ff-5c97-8801-28f0125ab774",
+            "source": "career.habr.com",
+            "source_id": "1000169128",
+            "url": "https://career.habr.com/vacancies/1000169128",
+            "title": "Architect / CTO",
+            "company": "Bitbanker",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": 400000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "TypeScript"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-11",
+            "collected_at": "2026-12-17T06:32:38.541798Z",
+            "source_url": "https://career.habr.com/vacancies/1000169128",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "JavaScript и TypeScript совпадают. Основная работа связана с ELMA365 и фулстеком, а React и полностью удалённый формат не подтверждены.",
+          "vacancy": {
+            "vacancy_id": "499e692f-aff2-50b8-b741-d674ac2c689d",
+            "source": "career.habr.com",
+            "source_id": "1000168313",
+            "url": "https://career.habr.com/vacancies/1000168313",
+            "title": "Разработчик ELMA365",
+            "company": "«Вкусно — и точка»",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "JavaScript",
+              "TypeScript"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-17",
+            "collected_at": "2026-12-17T06:34:55.104371Z",
+            "source_url": "https://career.habr.com/vacancies/1000168313",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Главное направление — разработка LLM-сервисов на .NET.",
+          "vacancy": {
+            "vacancy_id": "26c535d7-ebeb-50ed-852f-4e995be3c697",
+            "source": "career.habr.com",
+            "source_id": "1000170384",
+            "url": "https://career.habr.com/vacancies/1000170384",
+            "title": "Senior LLM Engineer (.NET)",
+            "company": "B2B-РТС",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Elasticsearch",
+              "ASP.NET",
+              "MongoDB",
+              "RabbitMQ",
+              "PostgreSQL"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-18",
+            "collected_at": "2026-12-17T06:32:38.459228Z",
+            "source_url": "https://career.habr.com/vacancies/1000170384",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "query": "Frontend React",
+          "source_url": "https://career.habr.com/vacancies?q=Frontend+React",
+          "vacancy_ids": [
+            "4f2d6314-0594-599f-a9f7-d1974cc5643c",
+            "a30c5770-2a5d-5fc1-b2f1-ec1649135170",
+            "aeb13894-2aa3-5a30-aedf-57de48d52eab",
+            "7aa91b29-b8e3-5339-92ee-633159f3438c",
+            "8742bbb9-dc17-51d6-ac80-7c92b7d8c94d",
+            "4e305c03-5f5c-5307-8272-d9a3fd6a967a",
+            "65c4e3bc-ff3d-5440-be38-b6d3e9510542",
+            "8c23af19-329d-508d-94fc-ebfe7bf9eccb",
+            "a61df1fa-bb0b-59d2-b245-092db028aeb3",
+            "43b35081-dc1a-5362-bb00-73819c725ba9"
+          ]
+        },
+        {
+          "query": "React TypeScript",
+          "source_url": "https://career.habr.com/vacancies?q=React+TypeScript",
+          "vacancy_ids": [
+            "cd310fff-9ef3-5117-841b-c9a405cb3d96",
+            "b0f16a9b-68ff-5c97-8801-28f0125ab774",
+            "499e692f-aff2-50b8-b741-d674ac2c689d",
+            "26c535d7-ebeb-50ed-852f-4e995be3c697"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-qa",
+      "split": "control",
+      "profile": {
+        "search_query": "QA Automation",
+        "required_skills": [
+          "Python",
+          "Pytest",
+          "SQL",
+          "REST",
+          "HTTP",
+          "HTML",
+          "Git",
+          "Postman",
+          "Playwright",
+          "Linux"
+        ],
+        "experience": "1 год",
+        "work_format": "remote"
+      },
+      "criteria": {
+        "work_format": "remote",
+        "required": [
+          "work_format"
+        ]
+      },
+      "notes": "Один год автоматизации функциональных API- и веб-тестов. Есть базовые навыки Linux, ООП и Python. Ищет Junior AQA. Опыт администрирования инфраструктуры и нагрузочного тестирования не заявлен.",
+      "pairs": [
+        {
+          "label": "не подходит",
+          "reason": "Удалёнка и Python/Pytest подходят. Обязательно от четырёх лет работы в QA Automation, а опыт кандидата — год.",
+          "vacancy": {
+            "vacancy_id": "214fa409-dbe9-5753-a3fe-53dce4ae9603",
+            "source": "career.habr.com",
+            "source_id": "1000171109",
+            "url": "https://career.habr.com/vacancies/1000171109",
+            "title": "QA Automation Engineer (Python)",
+            "company": "Aston",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "Apache Airflow",
+              "Pytest",
+              "CI/CD",
+              "Apache Kafka",
+              "Elasticsearch"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-15",
+            "collected_at": "2026-12-17T06:32:30.266377Z",
+            "source_url": "https://career.habr.com/vacancies/1000171109",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Технологии Python и Pytest подходят. Объявление указывает офис в Новосибирске.",
+          "vacancy": {
+            "vacancy_id": "387a9914-5fa8-5f3b-8d3a-6ca67cfa5faf",
+            "source": "career.habr.com",
+            "source_id": "1000168719",
+            "url": "https://career.habr.com/vacancies/1000168719",
+            "title": "Automation QA (офис Новосибирск)",
+            "company": "Eltex",
+            "location": "Новосибирск",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Docker",
+              "Pytest",
+              "Linux",
+              "Python"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-13",
+            "collected_at": "2026-12-17T06:32:30.598865Z",
+            "source_url": "https://career.habr.com/vacancies/1000168719",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "частично подходит",
+          "reason": "Есть удалённые UI- и API-автотесты на Python/Pytest. Требуется также администрирование Linux-серверов, которого в профиле нет.",
+          "vacancy": {
+            "vacancy_id": "f9b4b495-d43e-56b7-b952-ff7c5c99f33f",
+            "source": "career.habr.com",
+            "source_id": "1000167800",
+            "url": "https://career.habr.com/vacancies/1000167800",
+            "title": "QA Automation Engineer / SDET",
+            "company": "IT-hunter",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "PHP",
+              "Linux",
+              "Docker",
+              "CI/CD"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-30",
+            "collected_at": "2026-12-17T06:32:30.632429Z",
+            "source_url": "https://career.habr.com/vacancies/1000167800",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "подходит",
+          "reason": "Удалённая Junior-позиция. Базовые Python, ООП, SQL и REST/HTTP совпадают с профилем.",
+          "vacancy": {
+            "vacancy_id": "2a693744-292e-5ce0-802c-e06a3dd80357",
+            "source": "career.habr.com",
+            "source_id": "1000163346",
+            "url": "https://career.habr.com/vacancies/1000163346",
+            "title": "Junior Python тестировщик",
+            "company": "ITK academy",
+            "location": null,
+            "salary_min": 75000,
+            "salary_max": null,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "SQL",
+              "Python",
+              "ООП",
+              "REST",
+              "HTTP"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-02",
+            "collected_at": "2026-12-17T06:32:32.156890Z",
+            "source_url": "https://career.habr.com/vacancies/1000163346",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Автоматизация и Playwright совпадают. В условиях прямо исключена удалёнка.",
+          "vacancy": {
+            "vacancy_id": "153fc036-8b78-5485-af90-d0ec6efd4771",
+            "source": "career.habr.com",
+            "source_id": "1000169593",
+            "url": "https://career.habr.com/vacancies/1000169593",
+            "title": "Тестировщик ПО",
+            "company": "Реверслаб",
+            "location": "Москва",
+            "salary_min": 150000,
+            "salary_max": 200000,
+            "currency": "RUR",
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Анализ требований",
+              "Тестирование ПО",
+              "Автоматизация тестирования",
+              "Ручное тестирование",
+              "Обеспечение качества",
+              "Playwright",
+              "TypeScript",
+              "CI/CD",
+              "Selenium",
+              "Pytest"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-30",
+            "collected_at": "2026-12-17T06:32:32.515139Z",
+            "source_url": "https://career.habr.com/vacancies/1000169593",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "currency",
+              "salary_min",
+              "salary_max",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Это senior-позиция по нагрузочному тестированию с JMeter. Кандидат ищет Junior функциональную автоматизацию.",
+          "vacancy": {
+            "vacancy_id": "64f21a15-5d52-5fd0-8377-500f9aaaa4c2",
+            "source": "career.habr.com",
+            "source_id": "1000170561",
+            "url": "https://career.habr.com/vacancies/1000170561",
+            "title": "Senior Performance Engineer/ Senior Load Testing Engineer",
+            "company": "Marfatech",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": "remote",
+            "required_skills": [
+              "Python",
+              "Apache JMeter"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-20",
+            "collected_at": "2026-12-17T06:32:32.700412Z",
+            "source_url": "https://career.habr.com/vacancies/1000170561",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "work_format",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "query": "QA Automation",
+          "source_url": "https://career.habr.com/vacancies?q=QA+Automation",
+          "vacancy_ids": [
+            "214fa409-dbe9-5753-a3fe-53dce4ae9603",
+            "387a9914-5fa8-5f3b-8d3a-6ca67cfa5faf",
+            "f9b4b495-d43e-56b7-b952-ff7c5c99f33f"
+          ]
+        },
+        {
+          "query": "Python тестировщик",
+          "source_url": "https://career.habr.com/vacancies?q=Python+%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA",
+          "vacancy_ids": [
+            "2a693744-292e-5ce0-802c-e06a3dd80357",
+            "153fc036-8b78-5485-af90-d0ec6efd4771",
+            "64f21a15-5d52-5fd0-8377-500f9aaaa4c2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-analyst",
+      "split": "control",
+      "profile": {
+        "search_query": "Аналитик данных",
+        "required_skills": [
+          "SQL",
+          "Python",
+          "PostgreSQL",
+          "Pandas",
+          "Jupyter",
+          "Excel",
+          "Power BI",
+          "ClickHouse",
+          "A/B тестирование",
+          "Математическая статистика",
+          "DWH"
+        ],
+        "experience": "3 года",
+        "location": "Москва"
+      },
+      "criteria": {
+        "location": "Москва",
+        "required": [
+          "location"
+        ]
+      },
+      "notes": "Три года аналитики продукта и данных, умеет строить дашборды, анализировать эксперименты и работать со сложными SQL-запросами. Рассматривает Москву при любом формате работы. Руководящего опыта нет.",
+      "pairs": [
+        {
+          "label": "не подходит",
+          "reason": "Нужны руководство группой и исследования рынка недвижимости. Профиль ориентирован на прикладной анализ данных и продуктов.",
+          "vacancy": {
+            "vacancy_id": "a64b78c4-191b-5ed3-83fd-10c0cf09b877",
+            "source": "career.habr.com",
+            "source_id": "1000170872",
+            "url": "https://career.habr.com/vacancies/1000170872",
+            "title": "Старший аналитик / Руководитель группы аналитики и данных",
+            "company": "CORE.XP",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Бизнес аналитика"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-26",
+            "collected_at": "2026-12-17T06:32:33.452243Z",
+            "source_url": "https://career.habr.com/vacancies/1000170872",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "не подходит",
+          "reason": "Вакансия предусматривает работу в Санкт-Петербурге, а обязательный город кандидата — Москва.",
+          "vacancy": {
+            "vacancy_id": "37d6e6ff-ac37-5dd2-961e-94d329a4595f",
+            "source": "career.habr.com",
+            "source_id": "1000170266",
+            "url": "https://career.habr.com/vacancies/1000170266",
+            "title": "AI аналитик данных",
+            "company": "MARSHALL",
+            "location": "Санкт-Петербург",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "SQL",
+              "Анализ данных",
+              "Python",
+              "Git"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-17",
+            "collected_at": "2026-12-17T06:32:33.840636Z",
+            "source_url": "https://career.habr.com/vacancies/1000170266",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "подходит",
+          "reason": "Москва, прикладной анализ данных, статистика, сложный SQL, PostgreSQL и BI совпадают с профилем.",
+          "vacancy": {
+            "vacancy_id": "220f990b-5e80-5746-a1fd-9c1df32f2d4c",
+            "source": "career.habr.com",
+            "source_id": "1000171047",
+            "url": "https://career.habr.com/vacancies/1000171047",
+            "title": "Аналитик данных (Внутренний контроль)",
+            "company": "RWB",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "SQL",
+              "Python",
+              "PostgreSQL",
+              "Microsoft Excel"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-12-07",
+            "collected_at": "2026-12-17T06:32:33.913461Z",
+            "source_url": "https://career.habr.com/vacancies/1000171047",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "подходит",
+          "reason": "Москва, минимум три года продуктовой аналитики, SQL, Python и A/B-тестирование совпадают.",
+          "vacancy": {
+            "vacancy_id": "058ab97b-cae0-5901-9e61-fe3f5f7e0de4",
+            "source": "career.habr.com",
+            "source_id": "1000170705",
+            "url": "https://career.habr.com/vacancies/1000170705",
+            "title": "Продуктовый аналитик",
+            "company": "PARI",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "SQL",
+              "Продуктовая аналитика",
+              "Unit-экономика",
+              "Математическая статистика",
+              "Python",
+              "ClickHouse"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-25",
+            "collected_at": "2026-12-17T06:32:34.654942Z",
+            "source_url": "https://career.habr.com/vacancies/1000170705",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "подходит",
+          "reason": "Москва, опыт от двух лет, SQL, Python/Pandas, статистика, эксперименты и дашборды совпадают.",
+          "vacancy": {
+            "vacancy_id": "d12064b5-4521-5aa0-a244-a79db5ecfda0",
+            "source": "career.habr.com",
+            "source_id": "1000170590",
+            "url": "https://career.habr.com/vacancies/1000170590",
+            "title": "Продуктовый аналитик (рекомендательные системы)",
+            "company": "Rambler&Co",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "Pandas",
+              "ClickHouse",
+              "PostgreSQL",
+              "SQL",
+              "Python"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-23",
+            "collected_at": "2026-12-17T06:32:35.632170Z",
+            "source_url": "https://career.habr.com/vacancies/1000170590",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "label": "подходит",
+          "reason": "Офис в Москве, SQL, Python, A/B-тесты и опыт от двух лет совпадают. Логистика указана как преимущество.",
+          "vacancy": {
+            "vacancy_id": "87d10c42-d8a6-5997-ab7d-ecb5e248164b",
+            "source": "career.habr.com",
+            "source_id": "1000170538",
+            "url": "https://career.habr.com/vacancies/1000170538",
+            "title": "Продуктовый аналитик в команду FBW",
+            "company": "RWB",
+            "location": "Москва",
+            "salary_min": null,
+            "salary_max": null,
+            "currency": null,
+            "experience": null,
+            "employment_type": "FULL_TIME",
+            "work_format": null,
+            "required_skills": [
+              "SQL",
+              "PostgreSQL",
+              "ClickHouse",
+              "Python",
+              "Pandas",
+              "GitLab",
+              "Apache Kafka"
+            ],
+            "optional_skills": [],
+            "published_at": "2026-11-19",
+            "collected_at": "2026-12-17T06:32:36.013548Z",
+            "source_url": "https://career.habr.com/vacancies/1000170538",
+            "checked_fields": [
+              "title",
+              "company",
+              "published_at",
+              "employment_type",
+              "location",
+              "required_skills",
+              "status"
+            ],
+            "status": "active"
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "query": "Аналитик данных",
+          "source_url": "https://career.habr.com/vacancies?q=%D0%90%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85",
+          "vacancy_ids": [
+            "a64b78c4-191b-5ed3-83fd-10c0cf09b877",
+            "37d6e6ff-ac37-5dd2-961e-94d329a4595f",
+            "220f990b-5e80-5746-a1fd-9c1df32f2d4c"
+          ]
+        },
+        {
+          "query": "Продуктовый аналитик SQL",
+          "source_url": "https://career.habr.com/vacancies?q=%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9+%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA+SQL",
+          "vacancy_ids": [
+            "058ab97b-cae0-5901-9e61-fe3f5f7e0de4",
+            "d12064b5-4521-5aa0-a244-a79db5ecfda0",
+            "87d10c42-d8a6-5997-ab7d-ecb5e248164b"
+          ]
+        }
+      ]
+    }
+  ],
+  "versions": []
+}
